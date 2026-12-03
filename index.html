@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Benoy Cyril Candidate 360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: a CRM "player 360" screen — profile header, lifecycle journey, LTV drivers, campaign results, comms preferences */
+:root{
+  --bg:#f3f6f8; --surface:#ffffff; --ink:#10293a; --muted:#5d7180; --line:#d9e3ea;
+  --teal:#176b82; --teal-soft:#e2f0f4; --gold:#d99a1b; --gold-soft:#fbf1dc; --up:#21844a; --up-soft:#e3f3e8;
+  --f-display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1820; --surface:#13232e; --ink:#e6eef3; --muted:#9bb0bd; --line:#24394a;
+  --teal:#5cc0d8; --teal-soft:#16323d; --gold:#f0b545; --gold-soft:#33291a; --up:#5ccf8a; --up-soft:#173127; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1820; --surface:#13232e; --ink:#e6eef3; --muted:#9bb0bd; --line:#24394a;
+  --teal:#5cc0d8; --teal-soft:#16323d; --gold:#f0b545; --gold-soft:#33291a; --up:#5ccf8a; --up-soft:#173127; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:grid;gap:22px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px}
+.panel h2{font-size:22px;margin:4px 0 14px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* profile */
+.profile{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.mono{width:84px;height:84px;border-radius:20px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:34px;position:relative}
+.mono::after{content:"";position:absolute;right:-5px;bottom:-5px;width:20px;height:20px;border-radius:50%;background:var(--up);border:3px solid var(--surface)}
+.profile h1{font-size:clamp(32px,5vw,48px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.profile .role{color:var(--teal);font-weight:600;margin-top:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-family:var(--f-mono);font-size:11px;padding:3px 9px;border-radius:99px;background:var(--teal-soft);color:var(--teal);font-weight:500}
+.tag.gold{background:var(--gold-soft);color:var(--gold)}
+.tag.up{background:var(--up-soft);color:var(--up)}
+.idcard{font-family:var(--f-mono);font-size:12px;color:var(--muted);display:grid;gap:3px;text-align:right}
+.idcard b{color:var(--ink);font-weight:700}
+.summary{margin:16px 0 0;max-width:68ch;color:var(--muted)}
+
+/* ltv */
+.ltv{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:22px;align-items:start}
+.gauge{display:grid;justify-items:center;gap:6px;text-align:center}
+.gauge svg{width:100%;max-width:260px;height:auto}
+.gauge .val{font-family:var(--f-display);font-weight:800;font-size:30px;margin-top:-58px}
+.gauge .sub{font-size:13px;color:var(--muted)}
+.drivers{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.drv{border:1px solid var(--line);border-radius:10px;padding:12px;text-align:left;background:var(--bg);transition:border-color .15s,transform .15s}
+.drv:hover,.drv[aria-pressed="true"]{border-color:var(--teal);transform:translateY(-2px)}
+.drv .n{font-family:var(--f-display);font-weight:800;font-size:28px;color:var(--teal);font-variant-numeric:tabular-nums;line-height:1.1}
+.drv .l{font-size:13px;color:var(--muted)}
+.drvnote{margin-top:12px;font-size:14px;padding:10px 12px;border-left:3px solid var(--gold);background:var(--gold-soft);border-radius:0 8px 8px 0;min-height:44px}
+
+/* journey */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:99px;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ns{display:none}
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin-bottom:18px}
+.track::before{content:"";position:absolute;top:22px;left:12.5%;right:12.5%;height:3px;background:linear-gradient(90deg,var(--teal),var(--gold))}
+.stage{background:none;border:0;display:grid;justify-items:center;gap:6px;padding:0 4px;position:relative;text-align:center}
+.stage .dot{width:46px;height:46px;border-radius:50%;background:var(--surface);border:3px solid var(--teal);display:grid;place-items:center;font-family:var(--f-mono);font-weight:700;font-size:13px;color:var(--teal);transition:all .2s}
+.stage:nth-child(3) .dot,.stage:nth-child(4) .dot{border-color:var(--gold);color:var(--gold)}
+.stage[aria-selected="true"] .dot{background:var(--teal);color:var(--surface);transform:scale(1.12)}
+.stage:nth-child(3)[aria-selected="true"] .dot,.stage:nth-child(4)[aria-selected="true"] .dot{background:var(--gold);color:var(--surface)}
+.stage .nm{font-family:var(--f-display);font-weight:700;font-size:15px}
+.stage .yr{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.stage.dim{opacity:.35}
+.stageinfo{display:grid;gap:4px;margin-bottom:14px}
+.stageinfo p{margin:0;color:var(--muted);max-width:70ch}
+.roles{display:grid;gap:12px}
+.rolecard{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);display:grid;gap:8px}
+.rolecard.dim{opacity:.35}
+.rolehead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;align-items:baseline}
+.rolehead h3{font-size:18px}
+.rolehead .when{font-family:var(--f-mono);font-size:12px;color:var(--teal)}
+.co{font-size:13px;color:var(--muted)}
+.stg{color:var(--gold);font-weight:600}
+.rolecard ul{margin:0;padding-left:18px;display:grid;gap:3px}
+.rolecard li::marker{color:var(--gold)}
+.kpis{display:flex;flex-wrap:wrap;gap:6px}
+
+/* results */
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.res{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);text-align:left;display:grid;gap:4px;align-content:start}
+.res .big{font-family:var(--f-display);font-weight:800;font-size:34px;color:var(--up);font-variant-numeric:tabular-nums;line-height:1.05}
+.res .what{font-weight:600}
+.res .where{font-family:var(--f-mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.res .more{font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px;margin-top:6px}
+.res .hint{font-size:12px;color:var(--teal)}
+
+/* stack */
+.stack{display:flex;flex-wrap:wrap;gap:8px}
+.int{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-weight:600;font-size:14px}
+.int i{width:8px;height:8px;border-radius:50%;background:var(--up);display:inline-block}
+.int.legacy i{background:var(--muted)}
+.int small{font-family:var(--f-mono);font-weight:500;font-size:11px;color:var(--muted)}
+
+/* comms */
+.comms{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.prefs{display:grid;gap:8px}
+.pref{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pref span:first-child{color:var(--muted)}
+.pref b{font-weight:600}
+.goals{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.flow{display:grid;gap:0}
+.step{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;padding-bottom:12px;position:relative}
+.step::before{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--line)}
+.step:last-child::before{display:none}
+.step .k{width:28px;height:28px;border-radius:8px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-family:var(--f-mono);font-size:12px;font-weight:700}
+.step:last-child .k{background:var(--up-soft);color:var(--up)}
+.step b{display:block;font-size:14px}
+.step span{font-size:13px;color:var(--muted)}
+.contact{display:grid;gap:8px;margin-top:6px}
+.crow{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 8px 8px 12px;background:var(--bg)}
+.crow code{font-family:var(--f-mono);font-size:13px;user-select:all;overflow-wrap:anywhere;min-width:0}
+.copy{border:1px solid var(--teal);background:var(--surface);color:var(--teal);border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.copy.ok{background:var(--up);border-color:var(--up);color:var(--surface)}
+.stacks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.int.rep i{background:var(--gold)}
+.int.ai i{background:var(--teal)}
+.muted{color:var(--muted);max-width:60ch;margin:0 0 14px}
+.send{background:linear-gradient(135deg,var(--surface) 55%,var(--teal-soft));}
+.sendgrid{display:grid;grid-template-columns:1fr 290px;gap:28px;align-items:center}
+.sendcopy{min-width:0}
+.sendbtn{background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:12px 20px;font-weight:600;font-size:15px;display:inline-flex;gap:8px;align-items:center;transition:transform .15s}
+.sendbtn:hover{transform:translateY(-1px)}
+.sendbtn:disabled{opacity:.5;cursor:default;transform:none}
+.funnel{list-style:none;padding:0;margin:18px 0 16px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.funnel li{font-family:var(--f-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:grid;gap:6px}
+.funnel li span{height:6px;border-radius:3px;background:var(--line);transition:background .4s}
+.funnel li.on{color:var(--ink)}
+.funnel li.on span{background:var(--teal)}
+.funnel li.win span{background:var(--up)}
+.funnel li.win{color:var(--up)}
+.phone{width:290px;max-width:100%;justify-self:center;aspect-ratio:9/18;border-radius:42px;background:var(--ink);padding:12px;position:relative;box-shadow:0 20px 50px -20px rgba(16,41,58,.5)}
+.notch{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#000;z-index:2}
+.screen{height:100%;border-radius:32px;overflow:hidden;background:linear-gradient(170deg,#176b82,#10293a 55%,#3a2a0e);color:#fff;padding:56px 12px 14px;display:flex;flex-direction:column;gap:2px}
+.clock{font-family:var(--f-display);font-weight:700;font-size:52px;text-align:center;line-height:1;letter-spacing:-.02em}
+.date{text-align:center;font-size:12px;opacity:.75;margin-bottom:16px}
+.msgs{display:grid;gap:8px;align-content:start;overflow:hidden}
+.idle{text-align:center;font-size:12px;opacity:.6;margin-top:20px}
+.notif{background:rgba(255,255,255,.88);color:#10293a;border-radius:16px;padding:10px 12px;font-size:12.5px;line-height:1.35;animation:drop .45s cubic-bezier(.2,.9,.3,1.3)}
+.notif .ap{display:flex;justify-content:space-between;font-size:10.5px;color:#5d7180;margin-bottom:3px}
+.notif .ap b{color:#10293a;font-weight:600}
+.notif.reply{background:#d99a1b;color:#1a1204}
+.notif.reply .ap,.notif.reply .ap b{color:#3b2a08}
+.typing{justify-self:start;background:rgba(255,255,255,.2);border-radius:14px;padding:8px 12px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+footer{text-align:center;font-size:12px;color:var(--muted)}
+
+@media (max-width:760px){
+  .profile{grid-template-columns:auto 1fr}
+  .idcard{grid-column:1/-1;text-align:left}
+  .ltv,.stacks,.sendgrid{grid-template-columns:1fr}
+  .track{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stage .nm{font-size:12px}.stage .yr{font-size:10px}
+  .stage .dot{width:38px;height:38px;font-size:11px}
+  .track::before{top:18px}
+}
+@media (max-width:600px){
+  body{font-size:14.5px}
+  .wrap{padding-block:14px 40px;gap:14px}
+  .panel{padding:18px 16px;border-radius:12px}
+  .panel h2{font-size:20px}
+  .profile{grid-template-columns:56px 1fr;gap:14px;align-items:start}
+  .mono{width:56px;height:56px;border-radius:14px;font-size:22px}
+  .mono::after{width:14px;height:14px;border-width:2px;right:-3px;bottom:-3px}
+  .profile h1{font-size:30px}
+  .profile .role{font-size:14px}
+  .tags{grid-column:1/-1}
+  .profile>div:nth-child(2){display:contents}
+  .profile>div:nth-child(2)>.eyebrow,.profile>div:nth-child(2)>h1,.profile>div:nth-child(2)>.role{grid-column:2}
+  .profile>div:nth-child(2)>.eyebrow{grid-row:1;align-self:start}
+  .profile>div:nth-child(2)>h1{grid-row:1;margin-top:18px}
+  .profile>div:nth-child(2)>.role{grid-row:2;grid-column:1/-1;margin-top:0}
+  .tags{grid-row:3;margin-top:0}
+  .idcard{grid-row:4;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;background:var(--bg);border-radius:10px;padding:10px 12px}
+  .gauge svg{max-width:220px}
+  .gauge .val{font-size:26px;margin-top:-50px}
+  .drivers{grid-template-columns:1fr 1fr;gap:8px}
+  .drv{padding:10px}
+  .drv .n{font-size:24px}
+  .drv .l{font-size:12px}
+  .filters{flex-wrap:nowrap;gap:6px;margin-bottom:14px;flex-direction:row}
+  .filters{display:grid;grid-template-columns:auto auto auto auto;justify-content:start}
+  .seglbl{grid-column:1/-1;margin:0 0 2px}
+  .chip{padding:6px 11px;font-size:13px;white-space:nowrap}
+  .nf{display:none}.ns{display:inline}
+  .track{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:14px}
+  .track::before{top:17px;left:12.5%;right:12.5%}
+  .stage{gap:4px;padding:0 2px}
+  .stage .dot{width:36px;height:36px;font-size:10px;border-width:2.5px}
+  .stage .nm{font-size:12.5px;line-height:1.2}
+  .stage .yr{font-size:10px}
+  .rolecard{padding:14px}
+  .rolehead h3{font-size:16px}
+  .results{gap:8px}
+  .res{padding:12px}
+  .res .big{font-size:28px}
+  .res .where{font-size:10px}
+  .res .what{font-size:13.5px}
+  .int{font-size:13px;padding:7px 10px}
+  .sendgrid{gap:12px}
+  .sendcopy{display:contents}
+  .sendgrid>*{min-width:0}
+  .sendcopy>.eyebrow,.sendcopy>h2,.sendcopy>.muted,.sendcopy>.goals,.sendcopy>.sendbtn{order:0;margin:0}
+  .sendbtn{justify-content:center;width:100%}
+  .phone{order:1;width:250px;aspect-ratio:9/16;border-radius:36px;padding:10px}
+  .screen{border-radius:28px;padding-top:46px}
+  .clock{font-size:42px}
+  .notch{top:15px;width:70px;height:18px}
+  .funnel{order:2;margin:4px 0 0}
+  .funnel li{font-size:9px;letter-spacing:.02em}
+  .contact{order:3;margin:0}
+  .crow code{font-size:12px}
+}
+
+/* quick jump */
+.jump{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.jump .eyebrow{margin-right:4px}
+.jump button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:500;transition:border-color .15s,color .15s}
+.jump button:hover{border-color:var(--teal);color:var(--teal)}
+/* role drill-down */
+.morebtn{justify-self:start;background:none;border:0;padding:0;color:var(--teal);font-weight:600;font-size:13px}
+.morebtn:hover{text-decoration:underline}
+/* skills */
+.sktabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.sktab{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;font-weight:600;color:var(--muted);margin-bottom:-1px}
+.sktab[aria-selected="true"]{color:var(--teal);border-bottom-color:var(--teal)}
+.skgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:860px){.skgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.skgrid.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.skgrid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.skpane[data-pane="comm"] .skgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:480px){.skgrid,.skgrid.g4{grid-template-columns:1fr}}
+.sk{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);display:grid;gap:2px;align-content:start}
+.sk b{font-size:14.5px}.sk span{font-size:13.5px;color:var(--muted)}
+.lobby{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lobby.n8,.lobby.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.sknote{margin-top:12px}
+.lt{position:relative;min-height:122px;border:0;border-radius:12px;background:linear-gradient(145deg,var(--h1),var(--h2));color:#fff;text-align:left;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;overflow:hidden;transition:transform .15s,box-shadow .15s;max-width:100%}
+.lt::after{content:"";position:absolute;right:-20px;top:-20px;width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,.12)}
+.lt:hover,.lt[aria-pressed="true"]{transform:translateY(-3px);box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.lt[aria-pressed="true"]{outline:3px solid var(--gold);outline-offset:2px}
+.lt em{position:absolute;top:10px;left:10px;font-style:normal;font-family:var(--f-mono);font-size:10px;font-weight:700;background:rgba(255,255,255,.92);color:#10293a;padding:2px 7px;border-radius:5px}
+.lt b{font-family:var(--f-display);font-size:16px;line-height:1.15}.lt small{font-size:12px;opacity:.85}
+/* report */
+.rphead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.rphead>div:first-child{min-width:0;flex:1 1 320px}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg2 button{background:var(--surface);border:0;padding:7px 14px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg2 button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.rptiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 16px}
+.rt{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--bg);display:grid;gap:2px;min-width:0}
+.rt b{font-family:var(--f-display);font-weight:800;font-size:28px;color:var(--up);font-variant-numeric:tabular-nums;line-height:1.1}
+.rt b.down{color:var(--teal)}
+.rt small{font-size:12.5px;color:var(--muted)}
+.rpbody{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:stretch}
+.chartwrap{position:relative;min-width:0}
+#chart{width:100%;height:300px;display:block;overflow:visible}
+#chart .gl{stroke:var(--line);stroke-width:1}
+#chart .ax{fill:var(--muted);font-family:var(--f-mono);font-size:11px}
+#chart .base{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4}
+#chart .ln{fill:none;stroke:var(--teal);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+#chart .ar{fill:var(--teal);opacity:.10}
+#chart .pt{fill:var(--surface);stroke:var(--teal);stroke-width:2.5}
+#chart .pt.on{fill:var(--gold);stroke:var(--surface);stroke-width:2}
+#chart .hit{fill:transparent;cursor:pointer}
+#chart .hit:focus{outline:none}
+#chart .lb{fill:var(--ink);font-family:var(--f-body);font-size:11.5px;font-weight:600}
+#chart .lbs{fill:var(--muted);font-family:var(--f-mono);font-size:10px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:6px 9px;border-radius:7px;white-space:nowrap;transform:translate(-50%,-125%)}
+.tblwrap{overflow-x:auto;min-width:0}
+.rtbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.rtbl th{text-align:left;font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:8px;border-bottom:1px solid var(--line)}
+.rtbl td{padding:9px 8px;border-bottom:1px solid var(--line)}
+.rtbl .num{text-align:right;font-variant-numeric:tabular-nums}
+.rtbl td.up{color:var(--up);font-weight:700}
+.readout{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:10px;align-content:start;font-size:13.5px;min-width:0}
+.readout .ro-k{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.readout .ro-v{font-family:var(--f-display);font-weight:800;font-size:30px;color:var(--up);line-height:1}
+.readout h3{font-size:16px}
+.readout p{margin:0}
+/* teams */
+.tmlist{display:grid;gap:10px}
+.tm{display:grid;grid-template-columns:130px 1fr;gap:14px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.tm .when{font-family:var(--f-mono);font-size:12px;color:var(--teal)}
+.tm .tags{margin-top:6px}
+.tm b{display:block;font-size:15px}
+.tm p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+/* tool badges: generic initials, not brand logos */
+.int i.lg{width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;display:inline-grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:10.5px;font-style:normal;letter-spacing:-.02em}
+@media (max-width:760px){.rpbody{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .jump{display:none}
+  .rptiles{gap:6px}.rt{padding:10px}.rt b{font-size:22px}.rt small{font-size:11px}.rt .eyebrow{font-size:9px;letter-spacing:.05em}
+  #chart{height:250px}
+  .tm{grid-template-columns:1fr;gap:4px}
+  .lobby,.lobby.n8,.lobby.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lt{min-height:104px;padding:10px}
+  .lt b{font-size:15px}
+  .sktabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px}
+  .sktabs::-webkit-scrollbar{display:none}
+  .sktab{padding:8px 10px;font-size:14px;white-space:nowrap;flex:none}
+}
+
+/* integration map */
+.imap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start}
+.icol.mid{align-self:stretch;grid-template-rows:auto 1fr}
+.icol.mid .engine{align-self:center}
+.iwires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.iw{fill:none;stroke:var(--line);stroke-width:2}
+.iw.flow{stroke:var(--teal);stroke-width:1.6;stroke-dasharray:3 9;opacity:.8;animation:iflow 1.1s linear infinite}
+.iw.flow.on{stroke:var(--gold);stroke-width:2.6;opacity:1}
+.iw.dim{opacity:.12}
+@keyframes iflow{to{stroke-dashoffset:-12}}
+.icol{display:grid;gap:8px;position:relative;z-index:1;min-width:0}
+.ihd{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.ihd i{font-style:normal;width:20px;height:20px;border-radius:6px;background:var(--ink);color:var(--bg);display:inline-grid;place-items:center;font-size:10.5px;font-weight:700;letter-spacing:0}
+.inode{display:grid;gap:1px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 12px;transition:border-color .15s,box-shadow .15s,transform .15s}
+.inode b{font-size:14px;font-weight:600}
+.inode small{font-size:11.5px;color:var(--muted)}
+.inode:hover{border-color:var(--teal)}
+.inode.on{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft);transform:translateY(-1px)}
+.icol[data-col="src"] .inode{border-left:3px solid var(--teal)}
+.icol[data-col="out"] .inode{border-right:3px solid var(--up)}
+.engine{border:2px solid var(--teal);border-radius:16px;padding:14px;background:linear-gradient(160deg,var(--teal-soft),var(--surface));display:grid;gap:12px;box-shadow:0 14px 30px -18px rgba(23,107,130,.6)}
+.egrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chipn{display:flex!important;align-items:center;gap:8px;padding:8px 10px!important;font-weight:600;font-size:13.5px;background:var(--surface)}
+.caps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.caps li{font-family:var(--f-mono);font-size:10.5px;padding:3px 8px;border-radius:99px;background:var(--surface);border:1px solid var(--line);color:var(--teal)}
+.iloop{margin-top:16px;width:100%;display:flex!important;flex-wrap:wrap;align-items:center;gap:10px 16px;border:1px dashed var(--gold)!important;background:var(--gold-soft)!important;border-radius:12px;padding:12px 14px!important}
+.lchips{display:flex;flex-wrap:wrap;gap:6px}
+.lchips .int{background:var(--surface);padding:5px 9px;font-size:12.5px}
+.larrow{font-size:12.5px;color:var(--muted);margin-left:auto}
+.aistack{margin-top:18px}
+@media (max-width:860px){
+  .imap{grid-template-columns:1fr;gap:26px}
+  .icol.mid{grid-template-rows:auto}
+  .iwires{display:none}
+  .icol+.icol::before{content:"↓";position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:18px;color:var(--teal);font-weight:700}
+  .icol[data-col="src"],.icol[data-col="out"]{grid-template-columns:1fr 1fr}
+  .icol[data-col="src"] .ihd,.icol[data-col="out"] .ihd{grid-column:1/-1}
+  .larrow{margin-left:0}
+}
+@media (max-width:600px){.chipn{font-size:12.5px}.inode b{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.iw.flow{animation:none;stroke-dasharray:none}}
+.wrap>*{min-width:0}
+
+/* scorecards */
+.scards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sc{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:12px 14px;text-align:left;display:grid;gap:6px;transition:border-color .15s,box-shadow .15s}
+.sc:hover{border-color:var(--teal)}
+.sc.on{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.sc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.sc-co{font-weight:700;font-size:14px;display:grid}
+.sc-co small{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);font-weight:500}
+.sc-chg{font-family:var(--f-display);font-weight:800;font-size:24px;color:var(--up);line-height:1;font-variant-numeric:tabular-nums}
+.sc-chg.dn,.ro-v.dn,.rtbl td.dn{color:var(--up)}
+.sc-kpi{font-size:13px;color:var(--muted);min-height:2.6em}
+.sc-bars{display:grid;grid-template-columns:1fr 1fr;gap:14px;height:110px;align-items:end;padding:0 6px;border-bottom:1px solid var(--line)}
+.sc-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;height:100%;position:relative}
+.sc-bar{display:block;border-radius:4px 4px 0 0;position:relative;min-height:4px}
+.sc-bar.base{background:var(--line)}
+.sc-bar.after{background:var(--teal)}
+.sc-bar.after.dn{background:var(--up)}
+.sc-bar em{position:absolute;top:-17px;left:0;right:0;text-align:center;font-style:normal;font-family:var(--f-mono);font-size:11px;color:var(--ink)}
+.sc-lab{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-family:var(--f-mono);font-size:10px;color:var(--muted)}
+.sc-bars{margin-bottom:18px;margin-top:16px}
+.sc-note{font-size:11px;color:var(--muted);margin-top:-6px}
+#cardsview{min-width:0}
+@media (max-width:1000px){.scards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.spk .sv{font-size:16px}.spk .sx{font-size:14px}.spk .sp1{r:7px}.spk .sl{stroke-width:3.5}}
+@media (max-width:600px){.scards{gap:8px}.sc{padding:10px}.sc-chg{font-size:20px}.sc-bars{height:80px;gap:10px}.sc-co{font-size:13px}.sc-kpi{font-size:12px}}
+
+.spk{width:100%;height:auto;display:block;margin-top:2px;overflow:visible}
+.spk .sg{stroke:var(--line);stroke-width:1}
+.spk .sb{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4;opacity:.6}
+.spk .sa{fill:var(--teal);opacity:.12}
+.spk .sl{stroke:var(--teal);stroke-width:2.5;fill:none;stroke-linecap:round}
+.spk .sp0{fill:var(--surface);stroke:var(--muted);stroke-width:2}
+.spk .sp1{fill:var(--teal);stroke:var(--surface);stroke-width:2}
+.spk.dn .sa{fill:var(--up)}.spk.dn .sl{stroke:var(--up)}.spk.dn .sp1{fill:var(--up)}
+.spk .sv{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
+.spk .sv.b{fill:var(--ink);font-weight:700}
+.spk .sx{font-family:var(--f-mono);font-size:10px;fill:var(--muted)}
+.tm-role{font-size:12.5px;color:var(--teal);font-weight:600;margin-top:2px}
+.leave{font-size:12.5px;color:var(--muted);font-style:italic}
+.sc-co small.sc-role{font-family:var(--f-body);font-size:12px;color:var(--teal);font-weight:600;margin-top:2px}
+.ro-role{font-size:12.5px;color:var(--teal);font-weight:600;margin-top:2px}
+[hidden]{display:none!important}
+.mbar,.drawer,.scrim{display:none}
+@media (max-width:600px){
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ink)}
+  .mbar{display:block;position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ink);color:var(--bg)}
+  .mbar-in{display:flex;align-items:center;justify-content:space-between;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px}
+  .mbrand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:17px}
+  .mmono{width:30px;height:30px;border-radius:8px;background:var(--gold);color:var(--ink);display:inline-grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:13px}
+  .burger{background:none;border:0;width:40px;height:40px;display:grid;align-content:center;gap:5px;padding:9px;border-radius:10px}
+  .burger span{display:block;height:2px;border-radius:2px;background:var(--bg)}
+  .burger span:nth-child(2){width:70%;justify-self:end}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(8,20,28,.55);z-index:29;opacity:0;transition:opacity .25s;pointer-events:none}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .drawer{display:flex;flex-direction:column;gap:4px;position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);z-index:30;background:var(--surface);border-left:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) 16px;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
+  .drawer.open{transform:none}
+  .dhead{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding-bottom:14px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+  .dhead .mmono{width:40px;height:40px;font-size:16px;border-radius:10px}
+  .dhead b{display:block;font-family:var(--f-display);font-size:17px}
+  .dhead small{color:var(--teal);font-weight:600}
+  .dclose{background:var(--bg);border:1px solid var(--line);border-radius:10px;width:36px;height:36px;font-size:14px}
+  .dlink{display:flex;align-items:center;gap:12px;background:none;border:0;text-align:left;padding:12px 10px;border-radius:10px;font-size:16px;font-weight:600}
+  .dlink i{font-style:normal;font-family:var(--f-mono);font-size:11px;color:var(--gold);width:18px}
+  .dlink:hover,.dlink.cur{background:var(--teal-soft);color:var(--teal)}
+  .dfoot{margin-top:auto;display:grid;gap:4px;font-family:var(--f-mono);font-size:12px;color:var(--muted);padding:14px 6px 0;border-top:1px solid var(--line);user-select:all}
+  section.panel{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 70px)}
+  .profile>.mono{display:none}
+  .profile{grid-template-columns:1fr}
+  .profile>div:nth-child(2)>.eyebrow,.profile>div:nth-child(2)>h1,.profile>div:nth-child(2)>.role{grid-column:1}
+  .profile>div:nth-child(2)>h1{grid-row:2;margin-top:0}
+  .profile>div:nth-child(2)>.role{grid-row:3}
+  .tags{grid-row:4}
+  .idcard{grid-row:5}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="mbar" id="mbar">
+  <div class="mbar-in">
+    <span class="mbrand"><span class="mmono" aria-hidden="true">BC</span>Benoy Cyril</span>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Sections" aria-hidden="true">
+  <div class="dhead"><span class="mmono" aria-hidden="true">BC</span><div><b>Benoy Cyril</b><small>Head of CRM</small></div><button class="dclose" id="dclose" aria-label="Close menu">✕</button></div>
+  <div class="eyebrow" style="padding:0 6px">Candidate 360</div>
+  <button class="dlink" data-go="profile"><i>01</i>Profile</button>
+  <button class="dlink" data-go="ltv"><i>02</i>Predicted LTV</button>
+  <button class="dlink" data-go="skills"><i>03</i>Core skills</button>
+  <button class="dlink" data-go="journey"><i>04</i>Lifecycle journey</button>
+  <button class="dlink" data-go="report"><i>05</i>Performance report</button>
+  <button class="dlink" data-go="teams"><i>06</i>Team building</button>
+  <button class="dlink" data-go="stack"><i>07</i>Integrations</button>
+  <button class="dlink" data-go="push"><i>08</i>Send Benoy a push</button>
+  <div class="dfoot"><span>benoy_cyril@yahoo.co.uk</span><span>+34 653 118 671</span></div>
+</nav>
+<div class="wrap">
+
+  <section class="panel" id="profile" aria-label="Candidate profile">
+    <div class="profile">
+      <div class="mono" aria-hidden="true">BC</div>
+      <div>
+        <div class="eyebrow">Candidate 360 · Talent profile</div>
+        <h1>Benoy Cyril</h1>
+        <div class="role">Head of CRM · CRM, CVM, Product, Retention &amp; Lifecycle</div>
+        <div class="tags">
+          <span class="tag gold">Segment: High Value Candidate</span>
+          <span class="tag">Casino</span>
+          <span class="tag">Sweepstakes</span>
+          <span class="tag">Crypto / Web3</span>
+          <span class="tag">Sports &amp; poker</span>
+          <span class="tag up">Status: Open to new roles</span>
+        </div>
+      </div>
+      <div class="idcard">
+        <span>CRM &amp; CVM <b>10+ yrs</b></span>
+        <span>Markets <b>7+ regulated &amp; non-regulated</b></span>
+        <span>Base <b>Cádiz, Spain</b></span>
+        <span>Last role <b>Remote</b></span>
+      </div>
+    </div>
+    <p class="summary">CRM and customer value leader with broad online gaming experience across casino, sweepstakes, crypto/Web3, sports and poker, in B2B and B2C, and in both regulated and non-regulated markets. Builds CRM functions that grow player value from conversion through retention, reactivation and VIP.</p>
+    <nav class="jump" aria-label="Jump to a section"><span class="eyebrow">Jump to</span><button data-jump="ltv">Predicted LTV</button><button data-jump="skills">Core skills</button><button data-jump="journey">Lifecycle journey</button><button data-jump="report">Performance report</button><button data-jump="teams">Team building</button><button data-jump="stack">Integrations</button><button data-jump="push">Send Benoy a push</button></nav>
+  </section>
+
+  <section class="panel" id="ltv" aria-labelledby="ltv-h">
+    <div class="eyebrow">Customer value</div>
+    <h2 id="ltv-h">Predicted candidate LTV</h2>
+    <div class="ltv">
+      <div class="gauge">
+        <svg viewBox="0 0 240 140" role="img" aria-label="LTV gauge reading very high">
+          <path d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="var(--line)" stroke-width="18" stroke-linecap="round"/>
+          <path id="arc" d="M20 120 A100 100 0 0 1 220 120" fill="none" stroke="url(#g)" stroke-width="18" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="28"/>
+          <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="var(--teal)"/><stop offset="1" stop-color="var(--gold)"/></linearGradient></defs>
+          <text x="20" y="138" font-size="10" fill="var(--muted)" font-family="JetBrains Mono,monospace" text-anchor="middle">Low</text>
+          <text x="220" y="138" font-size="10" fill="var(--muted)" font-family="JetBrains Mono,monospace" text-anchor="middle">High</text>
+        </svg>
+        <div class="val">Very high</div>
+        <div class="sub">Driven by range, not just tenure.<br>Tap a driver to see why.</div>
+      </div>
+      <div>
+        <div class="drivers" id="drivers">
+          <button class="drv" data-note="Over ten years in CRM and customer value management, from hands-on casino CRM through to leading CRM and operations functions as Head of CRM."><div class="n">10+</div><div class="l">Years in CRM &amp; CVM</div></button>
+          <button class="drv" data-note="Regulated casino (Entain, Casimba, GVC, bwin.party), US sweepstakes (WOW Vegas) and Web3 crypto casino (Betmode)."><div class="n">3</div><div class="l">Casino business models</div></button>
+          <button class="drv" data-note="Took brands live in the UK, Spain, Italy, Greece, Belgium and Sweden, and set up CRM and operations for BetMGM in New Jersey. Also managed CRM across non-regulated markets."><div class="n">7+</div><div class="l">Regulated markets, plus non-regulated</div></button>
+          <button class="drv" data-note="Directed CRM across 21 brands at Casimba, with Finland as the main market, B2B and B2C."><div class="n">21</div><div class="l">Brands managed at once</div></button>
+          <button class="drv" data-note="Grew a single CRM operations hub in India from 1 to 100 team members. The model was adopted group-wide and cut operational costs by 50%."><div class="n">1→100</div><div class="l">Team members, one hub</div></button>
+          <button class="drv" data-note="Hands-on with Smartico, Xtremepush, Optimove, Customer.io, Unica and StrongMail, and implemented the first three from scratch."><div class="n">6+</div><div class="l">CRM platforms, hands-on</div></button>
+        </div>
+        <div class="drvnote" id="drvnote" aria-live="polite">Select a driver above to see what sits behind it.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="skills" aria-labelledby="sk-h">
+    <div class="eyebrow">What I bring</div>
+    <h2 id="sk-h">Core skills</h2>
+    <div class="sktabs" role="tablist" aria-label="Skill areas">
+      <button class="sktab" role="tab" data-sk="crm" aria-selected="true">CRM &amp; CVM</button>
+      <button class="sktab" role="tab" data-sk="product" aria-selected="false">Product</button>
+      <button class="sktab" role="tab" data-sk="ops" aria-selected="false">Operations</button>
+      <button class="sktab" role="tab" data-sk="kpi" aria-selected="false">KPI reporting</button>
+      <button class="sktab" role="tab" data-sk="comm" aria-selected="false">Commercials</button>
+    </div>
+    <div class="skpane" data-pane="crm">
+      <div class="skgrid g4">
+        <div class="sk"><b>Lifecycle journeys</b><span>Conversion, retention, reactivation and VIP, end to end.</span></div>
+        <div class="sk"><b>Segmentation &amp; propensity</b><span>Micro-segmentation and models built with Data Science.</span></div>
+        <div class="sk"><b>Promotions &amp; gamification</b><span>Missions, tournaments, Spin the Wheel, Pick a Box, Free-to-Play.</span></div>
+        <div class="sk"><b>Loyalty &amp; VIP</b><span>Loyalty programmes, stores and VIP levels built from scratch.</span></div>
+        <div class="sk"><b>Bonus budget &amp; risk</b><span>Bonus-cost optimisation, wagering contribution and promotion-abuse fixes.</span></div>
+        <div class="sk"><b>Cross-sell</b><span>Multi-product engagement with other product teams.</span></div>
+        <div class="sk"><b>A/B testing</b><span>Offers, content and journeys tested to find what works.</span></div>
+        <div class="sk"><b>Omnichannel communications</b><span>Higher CTR, open rates and responses across every channel.</span></div>
+      </div>
+    </div>
+    <div class="skpane" data-pane="product" hidden>
+      <div class="skgrid">
+        <div class="sk"><b>Casino product owner</b><span>UX, games, loyalty, store and promotions at Betmode, including the popular-games line-up.</span></div>
+        <div class="sk"><b>Casino roadmap &amp; lobby</b><span>21 brands at Casimba and four at Entain, with 80k+ daily actives.</span></div>
+        <div class="sk"><b>Game priority by market</b><span>Set monthly with game providers, alongside their campaigns.</span></div>
+        <div class="sk"><b>Day-one releases</b><span>New games live on their release day.</span></div>
+        <div class="sk"><b>Mobile UX</b><span>Rebuilt a mobile-friendly casino UX with Product and Design.</span></div>
+        <div class="sk"><b>Back-office features</b><span>Specified CRM and risk features, and added revenue-driving features.</span></div>
+        <div class="sk"><b>Platform migrations</b><span>Moved brands from white-label to PAM-based platforms.</span></div>
+        <div class="sk"><b>Payments &amp; cashier</b><span>Localised methods, failure rates, cashier UX and a recommendation model.</span></div>
+        <div class="sk"><b>Product launches</b><span>Trialled Pragmatic Play's Drops &amp; Wins and scaled it across a group.</span></div>
+      </div>
+    </div>
+    <div class="skpane" data-pane="ops" hidden>
+      <div class="skgrid">
+        <div class="sk"><b>Go-to-market</b><span>Launch plans for new brands and markets.</span></div>
+        <div class="sk"><b>Market launches</b><span>UK, Spain, Italy, Greece, Belgium, Sweden and New Jersey.</span></div>
+        <div class="sk"><b>Processes &amp; best practice</b><span>Operating models built to scale.</span></div>
+        <div class="sk"><b>QA</b><span>Promotions, product and marketing tested before go-live.</span></div>
+        <div class="sk"><b>Stakeholder alignment</b><span>Product, Casino, Ops, BI, Support and Compliance on one plan.</span></div>
+        <div class="sk"><b>CRM integrations at scale</b><span>Smartico, Xtremepush and Optimove live across brands, including IP warm-up and sender reputation.</span></div>
+      </div>
+    </div>
+    <div class="skpane" data-pane="kpi" hidden>
+      <div class="skgrid">
+        <div class="sk"><b>BI tools</b><span>Power BI, Tableau and MicroStrategy.</span></div>
+        <div class="sk"><b>Excel</b><span>Data models and ad-hoc analysis.</span></div>
+        <div class="sk"><b>Algorithms</b><span>Built segmentation, propensity and recommendation models with Data Science teams.</span></div>
+        <div class="sk"><b>Attributes &amp; metrics</b><span>Defining what to track, and how.</span></div>
+        <div class="sk"><b>Reporting</b><span>KPI frameworks and dashboards for every team.</span></div>
+        <div class="sk"><b>Analysis</b><span>Insight turned into action.</span></div>
+      </div>
+    </div>
+    <div class="skpane" data-pane="comm" hidden>
+      <div class="skgrid">
+        <div class="sk"><b>Game provider deals</b><span>The best commercial terms and lobby priority.</span></div>
+        <div class="sk"><b>Discounts &amp; promo budgets</b><span>Negotiated with providers and third parties.</span></div>
+        <div class="sk"><b>Third-party vendors</b><span>Gamification and CRM vendors managed end to end.</span></div>
+        <div class="sk"><b>Bonus budget</b><span>Spend controlled and optimised.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="journey" aria-labelledby="j-h">
+    <div class="eyebrow">Career, mapped as a candidate lifecycle</div>
+    <h2 id="j-h">Lifecycle journey</h2>
+    <div class="filters" role="group" aria-label="Filter by segment">
+      <span class="eyebrow seglbl" style="margin-right:4px">Segment</span>
+      <button class="chip" data-seg="all" aria-pressed="true">All</button>
+      <button class="chip" data-seg="trad" aria-pressed="false">Casino</button>
+      <button class="chip" data-seg="sweeps" aria-pressed="false">Sweepstakes</button>
+      <button class="chip" data-seg="crypto" aria-pressed="false">Crypto<span class="nf"> / Web3</span></button>
+    </div>
+    <div class="track" role="tablist" id="track"></div>
+    <div class="stageinfo"><h3 id="stName" style="font-size:20px"></h3><p id="stDesc"></p></div>
+    <div class="roles" id="roles"></div>
+  </section>
+
+  <section class="panel" id="report" aria-labelledby="rp-h">
+    <div class="rphead">
+      <div>
+        <div class="eyebrow">Reporting · How I read the numbers</div>
+        <h2 id="rp-h">Performance report</h2>
+        <p class="muted">Each scorecard compares one KPI with its own baseline. The results come from different companies, so each is read on its own. Tap a card for the read-out.</p>
+      </div>
+      <div class="seg2" role="group" aria-label="View">
+        <button data-view="cards" aria-pressed="true">Scorecards</button><button data-view="table" aria-pressed="false">Table</button>
+      </div>
+    </div>
+    <div class="rptiles">
+      <div class="rt"><span class="eyebrow">Peak uplift</span><b>3×</b><small>Reactivation · Betmode</small></div>
+      <div class="rt"><span class="eyebrow">KPIs improved</span><b>6 / 6</b><small>Every KPI shown</small></div>
+      <div class="rt"><span class="eyebrow">Business models</span><b class="down">3</b><small>Casino · Sweepstakes · Crypto</small></div>
+    </div>
+    <div class="filters" role="group" aria-label="Filter scorecards">
+      <button class="chip" data-rs="all" aria-pressed="true">All</button>
+      <button class="chip" data-rs="Casino" aria-pressed="false">Casino</button>
+      <button class="chip" data-rs="Sweepstakes" aria-pressed="false">Sweepstakes</button>
+      <button class="chip" data-rs="Crypto / Web3" aria-pressed="false">Crypto</button>
+    </div>
+    <div class="rpbody">
+      <div id="cardsview"><div class="scards" id="scards"></div></div>
+      <div class="tblwrap" id="tblwrap" hidden><table class="rtbl"><thead><tr><th>Company</th><th>When</th><th>KPI</th><th class="num">Baseline</th><th class="num">After</th><th class="num">Change</th></tr></thead><tbody id="rtbody"></tbody></table></div>
+      <aside class="readout" id="readout" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="panel" id="teams" aria-labelledby="tm-h">
+    <div class="eyebrow">People leadership</div>
+    <h2 id="tm-h">Team building</h2>
+    <p class="muted">Recruited, trained and developed high-performing CRM and operations teams, often from a standing start.</p>
+    <div class="rptiles" style="margin-bottom:14px">
+      <div class="rt"><span class="eyebrow">Hub grown</span><b>1→100</b><small>CRM operations, India</small></div>
+      <div class="rt"><span class="eyebrow">Largest team</span><b>35</b><small>CRM &amp; operations, Entain</small></div>
+      <div class="rt"><span class="eyebrow">First-ever teams</span><b>4</b><small>CRM, Ops, Lobby, BI · GVC</small></div>
+    </div>
+    <div class="filters" role="group" aria-label="Filter teams">
+      <button class="chip" data-tm="all" aria-pressed="true">All</button>
+      <button class="chip" data-tm="crm" aria-pressed="false">CRM</button>
+      <button class="chip" data-tm="ops" aria-pressed="false">Operations</button>
+    </div>
+    <div class="tmlist" id="tmlist"></div>
+  </section>
+
+  <section class="panel" id="stack" aria-labelledby="s-h">
+    <div class="eyebrow">Connected integrations</div>
+    <h2 id="s-h">Platform, CRM &amp; channels</h2>
+    <div class="eyebrow" style="margin:2px 0 10px">Integration map · Tap any block</div>
+    <div class="imap" id="imap">
+      <svg class="iwires" id="iwires" aria-hidden="true"></svg>
+      <div class="icol" data-col="src"><div class="ihd"><i>1</i>Platform &amp; data</div>
+        <button class="inode" data-n="pam" data-d="Migrated brands from white-label to PAM-based platforms, and specified missing CRM and risk features with the Platform team."><b>Player platform (PAM)</b><small>Accounts &amp; wallet</small></button>
+        <button class="inode" data-n="bo" data-d="Added new revenue-driving features to the back office and specified industry-standard CRM and risk-management mechanics."><b>Back office</b><small>CRM &amp; risk tools</small></button>
+        <button class="inode" data-n="pay" data-d="Worked with Payments on localised methods, failure rates, cashier UX and a cashier recommendation model."><b>Payments &amp; cashier</b><small>Deposits</small></button>
+        <button class="inode" data-n="risk" data-d="Worked with Platform, Risk, Fraud and Compliance to manage promotional risk and bonus abuse across regulated markets."><b>Risk, fraud &amp; compliance</b><small>Bonus abuse</small></button>
+        <button class="inode" data-n="games" data-d="Managed the lobby and game providers: promotional deals, game priority by market, new games live on release day."><b>Games &amp; lobby</b><small>Providers</small></button>
+      </div>
+      <div class="icol mid"><div class="ihd"><i>2</i>CRM engine</div>
+        <div class="engine" id="engine">
+          <div class="egrid">
+            <button class="int inode chipn" data-n="smartico" data-d="Integrated at Betmode and MetaWin. At Betmode: 150+ missions, journeys and automations, a loyalty programme and store."><i class="lg" style="--c:#176b82">Sm</i>Smartico</button>
+            <button class="int inode chipn" data-n="xp" data-d="Implemented from the ground up at Dream Team Gaming, with campaign processes and workflows."><i class="lg" style="--c:#176b82">Xp</i>Xtremepush</button>
+            <button class="int inode chipn" data-n="opt" data-d="Integrated at Entain and expanded its use across the business."><i class="lg" style="--c:#176b82">Op</i>Optimove</button>
+            <button class="int inode chipn" data-n="cio" data-d="Hands-on experience running CRM journeys in Customer.io."><i class="lg" style="--c:#176b82">Ci</i>Customer.io</button>
+          </div>
+          <ul class="caps"><li>Segmentation &amp; propensity</li><li>Lifecycle journeys</li><li>Bonusing &amp; budgets</li><li>Gamification &amp; loyalty</li><li>A/B testing</li></ul>
+        </div>
+      </div>
+      <div class="icol" data-col="out"><div class="ihd"><i>3</i>Delivery channels</div>
+        <button class="inode" data-n="email" data-d="Multi-channel lifecycle campaigns since 2008, from Unica and StrongMail to today's CRM platforms."><b>Email</b><small>Lifecycle campaigns</small></button>
+        <button class="inode" data-n="push" data-d="Triggered, real-time messages delivered through Xtremepush and Smartico."><b>Push &amp; in-app</b><small>Real-time triggers</small></button>
+        <button class="inode" data-n="onsite" data-d="Missions, tournaments, loyalty store, Spin the Wheel and Pick a Box: engagement inside the product."><b>On-site gamification</b><small>Missions &amp; store</small></button>
+        <button class="inode" data-n="social" data-d="New social media promotions to lift engagement at WOW Vegas."><b>Social media</b><small>Promotions</small></button>
+        <button class="inode" data-n="mail" data-d="Postal direct-mail campaigns managed end to end at Entain."><b>Direct mail</b><small>Postal</small></button>
+        <button class="inode" data-n="support" data-d="Smoother information flow between CRM and Support to cut customer friction."><b>Customer Support</b><small>Player care</small></button>
+      </div>
+    </div>
+    <button class="iloop inode" data-n="loop" data-d="Built KPI frameworks and dashboards for customer, campaign, retention, reactivation, engagement and commercial performance, including affiliate traffic and player value. Insight feeds back into segments, budgets and the platform roadmap.">
+      <span class="ihd" style="margin:0"><i>4</i>Reporting loop</span>
+      <span class="lchips"><span class="int"><i class="lg" style="--c:#b77d0e">MS</i>MicroStrategy</span><span class="int"><i class="lg" style="--c:#b77d0e">PB</i>Power BI</span><span class="int"><i class="lg" style="--c:#b77d0e">Tb</i>Tableau</span><span class="int"><i class="lg" style="--c:#b77d0e">KP</i>KPI dashboards</span></span>
+      <span class="larrow">↺ Results feed back into the platform and segments.</span>
+    </button>
+    <div class="drvnote" id="inote" aria-live="polite">Data flows from the platform into the CRM engine and out to players through each channel. Tap a block to see what I did there.</div>
+    <div class="aistack"><div>
+        <div class="eyebrow" style="margin-bottom:8px">5 · AI co-worker across the stack</div>
+        <div class="stack">
+          <span class="int ai"><i class="lg" style="--c:#21844a">Cl</i>Claude <small>AI co-worker</small></span>
+          <span class="int ai"><i class="lg" style="--c:#21844a">JM</i>Journey &amp; mission building <small>150+ live</small></span>
+          <span class="int ai"><i class="lg" style="--c:#21844a">BC</i>Bonus-cost analysis</span>
+          <span class="int ai"><i class="lg" style="--c:#21844a">PD</i>Process documentation</span>
+          <span class="int ai"><i class="lg" style="--c:#21844a">CW</i>CRM copywriting</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel send" id="push" aria-labelledby="c-h">
+    <div class="sendgrid">
+      <div class="sendcopy">
+        <div class="eyebrow">Outbound campaign · Audience of one</div>
+        <h2 id="c-h">Send Benoy a push</h2>
+        <p class="muted">Pick a campaign, press send, and watch it move through the funnel. This is a preview: nothing leaves the page. To reach Benoy for real, use the details below.</p>
+        <div class="goals" role="group" aria-label="Choose a campaign">
+          <button class="chip" data-goal="chat" aria-pressed="true">Intro chat</button>
+          <button class="chip" data-goal="interview" aria-pressed="false">Interview invite</button>
+          <button class="chip" data-goal="hire" aria-pressed="false">Job offer</button>
+        </div>
+        <button class="sendbtn" id="sendbtn">Send campaign</button>
+        <ol class="funnel" id="funnel">
+          <li data-s="0"><span></span>Queued</li>
+          <li data-s="1"><span></span>Delivered</li>
+          <li data-s="2"><span></span>Opened</li>
+          <li data-s="3"><span></span>Replied</li>
+          <li data-s="4"><span></span>Converted</li>
+        </ol>
+        <div class="contact">
+          <div class="crow"><code id="em">benoy_cyril@yahoo.co.uk</code><button class="copy" data-copy="em">Copy email</button></div>
+          <div class="crow"><code id="ph">+34 653 118 671</code><button class="copy" data-copy="ph">Copy number</button></div>
+        </div>
+      </div>
+      <div class="phone" aria-live="polite">
+        <div class="notch"></div>
+        <div class="screen">
+          <div class="clock" id="clock">09:41</div>
+          <div class="date">Benoy's phone</div>
+          <div class="msgs" id="msgs"><div class="idle">Waiting for your campaign…</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>Benoy Cyril · Head of CRM · Bachelor of Commerce, University of Pune</footer>
+</div>
+
+<script>
+const stages=[
+ {k:"JND",nm:"Joined",sn:"Joined",yr:"2003–12",desc:"Joined online gaming looking after poker players, then moved into marketing operations: segmentation, campaign builds and multi-channel campaigns.",roles:["pmc","pmo","ps"]},
+ {k:"ACT",nm:"Activation",sn:"Activation",yr:"2012–18",desc:"Casino CRM hands-on, then building teams and operating models and starting gamification at scale.",roles:["eo","gvc","bw"]},
+ {k:"GRW",nm:"Growth",sn:"Growth",yr:"2018–24",desc:"Led CRM and operations across many brands and regulated markets, with measurable revenue growth.",roles:["cas","ec"]},
+ {k:"HVC",nm:"High Value Candidate & Cross Product",sn:"High Value",yr:"2024–26",desc:"Head of CRM across new models and products: Web3 crypto, multi-brand casino and US sweepstakes.",roles:["bm","dt","mw"]}
+];
+const order=["bm","dt","mw","cas","ec","eo","gvc","bw","pmc","pmo","ps"];
+const roles={
+ ps:{t:"Customer Service Team Lead",co:"PartyGaming · India",w:"Aug 2003 – May 2008",seg:["poker"],b:["Led a 35-person, four-shift team supporting poker players."],k:[]},
+ pmo:{t:"Marketing Operations Specialist",co:"PartyGaming · Gibraltar",w:"Jun 2008 – Apr 2011",seg:["poker","trad"],b:["Managed segmentation, campaign build and execution for poker, bingo and casino in Unica and StrongMail."],k:[]},
+ pmc:{t:"Central Marketing Coordinator",co:"PartyGaming · Gibraltar",w:"Apr 2011 – Oct 2012",seg:["poker","trad"],b:["Coordinated poker, casino and bingo campaigns across countries and regions."],k:[]},
+ bw:{t:"Casino CRM Associate",co:"bwin.party digital entertainment · Gibraltar",w:"Nov 2012 – Sep 2014",seg:["trad"],b:["Ran multi-channel casino CRM across the full lifecycle, including bwin Casino during its Real Madrid sponsorship."],k:[]},
+ gvc:{t:"Casino Team Leader",co:"GVC Group · Gibraltar",w:"Oct 2014 – Dec 2015",seg:["trad"],b:["Built the first CRM, Operations, Lobby Management and BI teams.","Introduced processes that restored year-on-year growth."],k:[]},
+ eo:{t:"Operations Manager",co:"Entain Group · Four casino brands · Gibraltar",w:"Jan 2016 – Nov 2018",seg:["trad"],b:["Built the CRM operations hub in India; the model was adopted group-wide.","Introduced Spin the Wheel in 2016, the start of gamification at scale."],k:["1→100 team","−50% ops cost"]},
+ ec:{lv:"Took voluntary redundancy",t:"CRM & Operations Manager",co:"Entain Group · Four brands, six regulated regions · Gibraltar",w:"Dec 2018 – Jan 2022",seg:["trad"],b:["Led a 35-person team; built segmentation, propensity and recommendation models with Data Science.","Integrated Optimove; ran Free-to-Play, Pick a Box and competitive weighted wagering.","Set up CRM and operations for BetMGM in New Jersey; launched brands in the UK, Spain, Italy, Greece, Belgium and Sweden.","Trialled Pragmatic Play's Drops & Wins and scaled it across the group."],k:["↑ ARPU","↓ Cost"]},
+ cas:{lv:"Resigned to gain experience in sweepstakes and crypto",t:"Head of CRM",co:"Markor Technology (Casimba) · 21 brands · B2B & B2C · Gibraltar",w:"Jan 2022 – Jul 2024",seg:["trad"],b:["Ran CRM across conversion, retention and reactivation, with Finland as the main market.","Managed the casino roadmap and lobby with game providers; new games live on release day."],k:["+20% deposits & turnover MoM"]},
+ mw:{lv:"Resigned, as the role differed from the one agreed",t:"Head of CRM",co:"MetaWin · WOW Vegas, US sweepstakes casino · Gibraltar",w:"Aug 2024 – Dec 2024",seg:["sweeps"],b:["Led CRM and social media strategy for US sweepstakes players.","Integrated Smartico as the CRM platform.","Customised purchase packs by player value, lifting purchase value and rebuys.","Reduced and optimised bonus spend.","Introduced new social media promotions to lift engagement.","Micro-segmented the player base and personalised content and targeting.","Defined new reporting and KPI measurements for the business."],k:["+19% avg purchase","+16% NGR"]},
+ dt:{lv:"Company closed and entered liquidation",t:"Head of CRM & Operations",co:"Dream Team Gaming · Five casino brands · Remote",w:"Mar 2025 – Mar 2026",seg:["trad"],b:["Recruited and led the CRM team; implemented Xtremepush from the ground up.","Supported the migration of new brands from white-label to PAM-based platforms."],k:[]},
+ bm:{lv:"Redundancy due to investor funding",t:"Head of CRM & Operations",co:"Betmode.io · Web3 crypto casino · Remote",w:"Mar 2026 – Oct 2026",seg:["crypto"],b:["Helped launch a new crypto brand, building all CRM from scratch with AI: Smartico, welcome offer, tournaments, VIP levels and 150+ missions, journeys and automations.","Built the loyalty programme and store.","Worked closely with the Platform and Risk teams to manage promotional risk; reworked the wagering contribution table.","Worked with Support to reduce customer friction and with UX and Product to improve the product and mobile experience.","Added new revenue-driving features to the back office.","Defined KPI reports to track affiliate traffic and player value."],k:["3× reactivation","+8% retention"]}
+};
+const camps={
+ chat:{push:"Hi Benoy, we're building out our CRM team. Fancy a quick intro chat this week?",reply:"Thanks for reaching out! Happy to chat. Send me a couple of times that suit you.",win:"Intro call booked"},
+ interview:{push:"Benoy, we'd love to invite you to interview for our Head of CRM role.",reply:"Great to hear! I'd be glad to. Share the brief and I'll come with ideas for your lifecycle.",win:"Interview confirmed"},
+ hire:{push:"Good news, Benoy: we'd like to make you an offer to lead our CRM.",reply:"Thank you! Let's talk details. Ready to start on retention and player value from day one.",win:"Offer accepted"}
+};
+let stage=-1,seg="all",goal="chat";
+const $=s=>document.querySelector(s);
+const track=$("#track");
+stages.forEach((s,i)=>{const b=document.createElement("button");b.className="stage";b.setAttribute("role","tab");b.innerHTML=`<span class="dot">${s.k}</span><span class="nm"><span class="nf">${s.nm}</span><span class="ns">${s.sn}</span></span><span class="yr">${s.yr}</span>`;b.onclick=()=>{stage=stage===i?-1:i;render()};track.appendChild(b)});
+const stageOf=id=>stages.find(st=>st.roles.includes(id));
+function render(){
+ [...track.children].forEach((b,i)=>{b.setAttribute("aria-selected",i===stage);const has=seg==="all"||stages[i].roles.some(r=>roles[r].seg.includes(seg));b.classList.toggle("dim",!has)});
+ if(stage<0){$("#stName").textContent="All roles · Newest first";$("#stDesc").textContent="Tap a lifecycle stage to focus on it, or tap it again to see every role.";}
+ else{const s=stages[stage];$("#stName").textContent=`${s.nm} · ${s.yr}`;$("#stDesc").textContent=s.desc;}
+ const ids=order.filter(id=>stage<0||stages[stage].roles.includes(id)).filter(id=>seg==="all"||roles[id].seg.includes(seg));
+ $("#roles").innerHTML=ids.map(id=>{const r=roles[id];return `<article class="rolecard"><div class="rolehead"><h3>${r.t}</h3><span class="when">${r.w}</span></div><div class="co">${r.co}${stage<0?` · <span class="stg">${stageOf(id).nm}</span>`:""}</div>${r.lv?`<div class="leave">Reason for leaving: ${r.lv}</div>`:""}<ul>${r.b.slice(0,1).map(x=>`<li>${x}</li>`).join("")}</ul>${r.b.length>1?`<ul class="moreul" hidden>${r.b.slice(1).map(x=>`<li>${x}</li>`).join("")}</ul><button class="morebtn" aria-expanded="false">Show ${r.b.length-1} more</button>`:""}${r.k.length?`<div class="kpis">${r.k.map(x=>`<span class="tag up">${x}</span>`).join("")}</div>`:""}</article>`}).join("")||'<p class="muted">No roles in this stage for that segment.</p>';
+}
+document.querySelectorAll("[data-seg]").forEach(c=>c.onclick=()=>{seg=c.dataset.seg;document.querySelectorAll("[data-seg]").forEach(x=>x.setAttribute("aria-pressed",x===c));
+ if(seg!=="all"&&stage>=0&&!stages[stage].roles.some(r=>roles[r].seg.includes(seg)))stage=-1;render()});
+render();
+
+
+document.querySelectorAll(".drv").forEach(d=>d.onclick=()=>{document.querySelectorAll(".drv").forEach(x=>x.setAttribute("aria-pressed",x===d));$("#drvnote").textContent=d.dataset.note});
+
+const fun=[...document.querySelectorAll("#funnel li")],msgs=$("#msgs"),btn=$("#sendbtn");let timers=[];
+function resetSend(){timers.forEach(clearTimeout);timers=[];fun.forEach(l=>l.className="");msgs.innerHTML='<div class="idle">Waiting for your campaign…</div>';btn.disabled=false;btn.textContent="Send campaign"}
+const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+$("#clock").textContent=now();
+const at=(ms,f)=>timers.push(setTimeout(f,ms));
+btn.onclick=()=>{resetSend();btn.disabled=true;btn.textContent="Sending…";const c=camps[goal];msgs.innerHTML="";
+ fun[0].className="on";
+ at(700,()=>{fun[1].className="on";msgs.insertAdjacentHTML("beforeend",`<div class="notif"><div class="ap"><b>Your company</b><span>Now</span></div>${c.push}</div>`)});
+ at(1600,()=>{fun[2].className="on";msgs.insertAdjacentHTML("beforeend",`<div class="typing" id="typ"><i></i><i></i><i></i></div>`)});
+ at(3000,()=>{fun[3].className="on";const t=document.getElementById("typ");if(t)t.remove();msgs.insertAdjacentHTML("beforeend",`<div class="notif reply"><div class="ap"><b>Benoy Cyril</b><span>Now</span></div>${c.reply}</div>`)});
+ at(3700,()=>{fun[4].className="on win";btn.disabled=false;btn.textContent="Send again";msgs.insertAdjacentHTML("beforeend",`<div class="idle" style="opacity:.9;margin-top:6px">✓ ${c.win}</div>`)});
+};
+document.querySelectorAll("[data-goal]").forEach(c=>c.onclick=()=>{goal=c.dataset.goal;document.querySelectorAll("[data-goal]").forEach(x=>x.setAttribute("aria-pressed",x===c));resetSend()});
+
+
+// quick jump (desktop/tablet)
+document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{const t=document.getElementById(b.dataset.jump);if(t)t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})});
+// role drill-down
+$("#roles").addEventListener("click",e=>{const b=e.target.closest(".morebtn");if(!b)return;const u=b.previousElementSibling,open=u.hidden;u.hidden=!open;b.setAttribute("aria-expanded",open);b.textContent=open?"Show less":`Show ${u.children.length} more`});
+
+// skills tabs + lobby tiles
+document.querySelectorAll(".sktab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".sktab").forEach(x=>x.setAttribute("aria-selected",x===t));document.querySelectorAll(".skpane").forEach(p=>p.hidden=p.dataset.pane!==t.dataset.sk)});
+document.querySelectorAll(".lt").forEach(t=>t.onclick=()=>{const pane=t.closest(".skpane");pane.querySelectorAll(".lt").forEach(x=>x.setAttribute("aria-pressed",x===t));pane.querySelector(".sknote").textContent=t.dataset.d});
+
+// performance report: scorecards (each KPI vs its own baseline)
+const rpts=[
+ {role:"Head of CRM &amp; Operations",co:"Betmode",when:"2026",seg:"Crypto / Web3",kpi:"Reactivation",base:100,after:300,chg:"3×",better:"up",driver:"Sharper segmentation, content and offers matched to player value, and more communication channels.",read:"The biggest lever: lapsed players came back at three times the previous rate."},
+ {role:"Head of CRM &amp; Operations",co:"Betmode",when:"2026",seg:"Crypto / Web3",kpi:"Overall retention",base:100,after:108,chg:"+8%",better:"up",driver:"New lifecycle journeys and a KPI framework to track them.",read:"A steady base lift that compounds into higher lifetime value."},
+ {role:"Head of CRM",co:"WOW Vegas",when:"2024",seg:"Sweepstakes",kpi:"Average purchase value",base:100,after:119,chg:"+19%",better:"up",driver:"Purchase packs customised to player value.",read:"Players spent more per purchase and came back to buy again more often."},
+ {role:"Head of CRM",co:"WOW Vegas",when:"Oct 2024",seg:"Sweepstakes",kpi:"NGR, best month of the year",base:100,after:116,chg:"+16%",better:"up",driver:"CRM and social promotions working together.",read:"Revenue peaked despite a smaller customer base: more value per player."},
+ {role:"Head of CRM",co:"Casimba",when:"2022–24",seg:"Casino",kpi:"Deposits & turnover (MoM)",base:100,after:120,chg:"+20%",better:"up",driver:"CRM across conversion, retention and reactivation for 21 brands, tied to commercial KPIs.",read:"Growth held across a large multi-brand estate, not just one brand."},
+ {role:"Operations Manager",co:"Entain",when:"2016–18",seg:"Casino",kpi:"Operational cost",base:100,after:50,chg:"−50%",better:"down",driver:"Grew the India CRM operations hub from 1 to 100 people; the model was adopted group-wide.",read:"The same output for half the cost, freeing budget for growth."}
+];
+let rsel=0,rseg="all";
+function readout(i){const r=rpts[i];$("#readout").innerHTML=`<div><div class="ro-k">${r.co} · ${r.when} · ${r.seg}</div><div class="ro-role">${r.role}</div><h3>${r.kpi}</h3></div><div><div class="ro-k">Result</div><div class="ro-v${r.better==="down"?" dn":""}">${r.chg}</div></div><div><div class="ro-k">What drove it</div><p>${r.driver}</p></div><div><div class="ro-k">How I read it</div><p>${r.read}</p></div>`}
+function spark(r){const W=220,H=104,l=16,rr=16,t=22,bt=22,ih=H-t-bt,mx=Math.max(r.base,r.after)*1.12,Y=v=>t+(1-v/mx)*ih,x1=l+34,x2=W-rr-34,yb=Y(r.base),ya=Y(r.after),gy=H-bt,dn=r.better==="down"?" dn":"";
+ return `<svg class="spk${dn}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${r.kpi}: baseline ${r.base}, after ${r.after}"><line class="sg" x1="${l}" x2="${W-rr}" y1="${gy}" y2="${gy}"/><line class="sb" x1="${l}" x2="${W-rr}" y1="${yb}" y2="${yb}"/><path class="sa" d="M${x1},${gy} L${x1},${yb} L${x2},${ya} L${x2},${gy}Z"/><path class="sl" d="M${x1},${yb} L${x2},${ya}"/><circle class="sp0" cx="${x1}" cy="${yb}" r="4.5"/><circle class="sp1" cx="${x2}" cy="${ya}" r="5.5"/><text class="sv" x="${x1}" y="${yb-9}" text-anchor="middle">${r.base}</text><text class="sv b" x="${x2}" y="${ya-10}" text-anchor="middle">${r.after}</text><text class="sx" x="${x1}" y="${H-6}" text-anchor="middle">Baseline</text><text class="sx" x="${x2}" y="${H-6}" text-anchor="middle">After</text></svg>`}
+function drawCards(){
+ const list=rpts.map((r,i)=>[r,i]).filter(([r])=>rseg==="all"||r.seg===rseg);
+ $("#scards").innerHTML=list.map(([r,i])=>{const mx=Math.max(r.base,r.after)*1.08,hb=r.base/mx*100,ha=r.after/mx*100;
+  return `<button class="sc${i===rsel?" on":""}" data-i="${i}" aria-pressed="${i===rsel}"><span class="sc-top"><span class="sc-co">${r.co}<small>${r.when}</small><small class="sc-role">${r.role}</small></span><span class="sc-chg${r.better==="down"?" dn":""}">${r.chg}</span></span><span class="sc-kpi">${r.kpi}</span>${spark(r)}${r.better==="down"?'<span class="sc-note">Lower is better</span>':''}</button>`}).join("");
+ $("#scards").querySelectorAll(".sc").forEach(b=>b.onclick=()=>{rsel=+b.dataset.i;readout(rsel);drawCards();if(innerWidth<760)$("#readout").scrollIntoView({behavior:"smooth",block:"nearest"})});
+ $("#rtbody").innerHTML=list.map(([r])=>`<tr><td>${r.co}</td><td>${r.when}</td><td>${r.kpi}</td><td class="num">${r.base}</td><td class="num">${r.after}</td><td class="num ${r.better==="down"?"dn":"up"}">${r.chg}</td></tr>`).join("");
+}
+document.querySelectorAll("[data-rs]").forEach(c=>c.onclick=()=>{rseg=c.dataset.rs;document.querySelectorAll("[data-rs]").forEach(x=>x.setAttribute("aria-pressed",x===c));
+ if(rseg!=="all"&&rpts[rsel].seg!==rseg){rsel=rpts.findIndex(r=>r.seg===rseg);readout(rsel)}drawCards()});
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x===b));const t=b.dataset.view==="table";$("#tblwrap").hidden=!t;$("#cardsview").hidden=t});
+readout(rsel);drawCards();
+
+// teams
+const teamsD=[
+ {w:"2026",co:"Betmode",r:"Head of CRM &amp; Operations",lv:"Redundancy due to investor funding",t:["crm","ops"],b:"Built the CRM function from scratch",p:"A one-person team covering CRM, operations and the casino product, with Claude as an AI co-worker."},
+ {w:"2025 – 2026",co:"Dream Team Gaming",r:"Head of CRM &amp; Operations",lv:"Company closed and entered liquidation",t:["crm"],b:"Recruited and trained the CRM team",p:"Set goals, processes and performance standards across five brands."},
+ {w:"2024",co:"MetaWin · WOW Vegas",r:"Head of CRM",lv:"Resigned, as the role differed from the one agreed",t:["crm"],b:"Managed the CRM team",p:"Led CRM and social media activity for a US sweepstakes casino."},
+ {w:"2022 – 2024",co:"Casimba",r:"Head of CRM",lv:"Resigned to gain experience in sweepstakes and crypto",t:["crm","ops"],b:"Built and trained a high-performing CRM and operations team",p:"Embedded best-practice processes and performance reporting across 21 brands."},
+ {w:"2018 – 2022",co:"Entain",r:"CRM &amp; Operations Manager",lv:"Took voluntary redundancy",t:["crm","ops"],b:"Led a 35-person CRM and operations team",p:"Four casino brands across six regulated regions."},
+ {w:"2016 – 2018",co:"Entain",r:"Operations Manager",lv:"",t:["ops"],b:"Grew the CRM operations hub from 1 to 100 people",p:"Spread across multiple locations; adopted group-wide, it cut operational costs by 50%."},
+ {w:"2014 – 2015",co:"GVC Group",r:"Casino Team Leader",lv:"",t:["crm","ops"],b:"Recruited the first CRM, Operations, Lobby and BI teams",p:"Set up KPI reporting and performance management from scratch."},
+ {w:"2003 – 2008",co:"PartyGaming",r:"Customer Service Team Lead",lv:"",t:["ops"],b:"Led a 35-person customer service team",p:"Four shifts supporting poker players."}
+];
+let tmf="all";
+function drawTeams(){$("#tmlist").innerHTML=teamsD.filter(x=>tmf==="all"||x.t.includes(tmf)).map(x=>`<div class="tm"><div><div class="when">${x.w}</div><div class="co">${x.co}</div><div class="tm-role">${x.r}</div></div><div><b>${x.b}</b><p>${x.p}</p>${x.lv?`<div class="leave">Reason for leaving: ${x.lv}</div>`:""}<div class="tags">${x.t.map(t=>`<span class="tag${t==="ops"?" gold":""}">${t==="crm"?"CRM":"Operations"}</span>`).join("")}</div></div></div>`).join("")}
+document.querySelectorAll("[data-tm]").forEach(c=>c.onclick=()=>{tmf=c.dataset.tm;document.querySelectorAll("[data-tm]").forEach(x=>x.setAttribute("aria-pressed",x===c));drawTeams()});
+drawTeams();
+
+// integration map
+(function(){
+ const map=$("#imap"),svg=$("#iwires"),eng=$("#engine");if(!map)return;
+ let sel=null;
+ function wires(){
+  if(getComputedStyle(svg).display==="none")return;
+  const R=map.getBoundingClientRect(),E=eng.getBoundingClientRect();
+  const srcs=[...map.querySelectorAll('[data-col="src"] .inode')],outs=[...map.querySelectorAll('[data-col="out"] .inode')];
+  let h="";
+  const mk=(n,d)=>`<path class="iw" d="${d}"/><path class="iw flow" data-n="${n}" d="${d}"/>`;
+  srcs.forEach((b,i)=>{const r=b.getBoundingClientRect(),x1=r.right-R.left,y1=r.top+r.height/2-R.top,x2=E.left-R.left,y2=E.top-R.top+E.height*(0.2+0.6*i/(srcs.length-1)),c=(x2-x1)/2;h+=mk(b.dataset.n,`M${x1},${y1} C${x1+c},${y1} ${x2-c},${y2} ${x2},${y2}`)});
+  outs.forEach((b,i)=>{const r=b.getBoundingClientRect(),x2=r.left-R.left,y2=r.top+r.height/2-R.top,x1=E.right-R.left,y1=E.top-R.top+E.height*(0.2+0.6*i/(outs.length-1)),c=(x2-x1)/2;h+=mk(b.dataset.n,`M${x1},${y1} C${x1+c},${y1} ${x2-c},${y2} ${x2},${y2}`)});
+  svg.innerHTML=h;paint();
+ }
+ function paint(){
+  const engSel=sel&&eng.contains(document.querySelector(`.inode[data-n="${sel}"]`));
+  svg.querySelectorAll(".iw.flow").forEach(p=>{const on=!sel||sel==="loop"||engSel||p.dataset.n===sel;p.classList.toggle("on",!!sel&&on&&sel!=="loop");p.classList.toggle("dim",!on)});
+ }
+ document.querySelectorAll("#stack .inode").forEach(b=>b.onclick=()=>{
+  const n=b.dataset.n;sel=sel===n?null:n;
+  document.querySelectorAll("#stack .inode").forEach(x=>x.classList.toggle("on",x.dataset.n===sel));
+  $("#inote").textContent=sel?b.dataset.d:"Data flows from the platform into the CRM engine and out to players through each channel. Tap a block to see what I did there.";
+  paint();
+ });
+ wires();let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(wires,100)});
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(wires);
+ setTimeout(wires,600);
+})();
+(function(){const d=$("#drawer"),sc=$("#scrim"),bg=$("#burger");
+ function openD(){sc.hidden=false;requestAnimationFrame(()=>sc.classList.add("on"));d.classList.add("open");d.setAttribute("aria-hidden","false");bg.setAttribute("aria-expanded","true");setTimeout(()=>$("#dclose").focus(),50)}
+ function closeD(){sc.classList.remove("on");d.classList.remove("open");d.setAttribute("aria-hidden","true");bg.setAttribute("aria-expanded","false");setTimeout(()=>{sc.hidden=true},250)}
+ bg.onclick=openD;$("#dclose").onclick=closeD;sc.onclick=closeD;
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&d.classList.contains("open")){closeD();bg.focus()}});
+ document.querySelectorAll(".dlink").forEach(l=>l.onclick=()=>{closeD();const t=document.getElementById(l.dataset.go);if(t)setTimeout(()=>t.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}),120)});
+ try{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll(".dlink").forEach(l=>l.classList.toggle("cur",l.dataset.go===e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});document.querySelectorAll("section.panel[id]").forEach(s=>io.observe(s))}catch(e){}
+})();
+document.querySelectorAll(".copy").forEach(b=>b.onclick=()=>{const el=document.getElementById(b.dataset.copy),txt=el.textContent,lab=b.textContent;
+ const done=()=>{b.textContent="Copied";b.classList.add("ok");setTimeout(()=>{b.textContent=lab;b.classList.remove("ok")},1600)};
+ const sel=()=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected, press Ctrl+C";setTimeout(()=>b.textContent=lab,2200)};
+ try{navigator.clipboard.writeText(txt).then(done,sel)}catch(e){sel()}});
+</script>
+</body>
+</html>
