@@ -445,6 +445,25 @@ footer{text-align:center;font-size:12px;color:var(--muted)}
   .sendcopy>.hint{order:0;margin:0}
 }
 @media (prefers-reduced-motion:reduce){.nudge,.stage.nudge .dot{animation:none!important;outline:2px dashed var(--gold);outline-offset:3px}}
+
+/* area tags */
+.rolecard ul.tagged{list-style:none;padding-left:0;display:grid;gap:6px}
+.rolecard ul.tagged li{display:flex;gap:8px;align-items:baseline;transition:opacity .2s}
+.rolecard ul.tagged li.fade{opacity:.3}
+.atag{flex:none;width:58px;text-align:center;font-family:var(--f-mono);font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 0;border-radius:5px;color:#fff;position:relative;top:-1px}
+.a-crm{background:#176b82}.a-ops{background:#b77d0e}.a-prod{background:#5b4bb0}.a-team{background:#21844a}
+.dot-a{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.chip[aria-pressed="true"] .dot-a{box-shadow:0 0 0 2px var(--bg)}
+.teamjump{border:1px solid var(--teal);background:var(--surface);color:var(--teal);border-radius:10px;padding:9px 14px;font-weight:600;font-size:14px}
+.teamjump:hover{background:var(--teal);color:var(--surface)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .a-crm{background:#2a8aa5}}
+@media (max-width:600px){
+  .hlrow{display:flex!important;flex-wrap:wrap;gap:6px}
+  .hlrow .seglbl{flex:0 0 100%}
+  .hlrow .chip{flex:none;padding:6px 10px}
+  .atag{width:50px;font-size:9px}
+  .teamjump{width:100%;font-size:13px}
+}
 [hidden]{display:none!important}
 .mbar,.drawer,.scrim{display:none}
 @media (max-width:600px){
@@ -635,13 +654,21 @@ footer{text-align:center;font-size:12px;color:var(--muted)}
   <section class="panel" id="journey" aria-labelledby="j-h">
     <div class="eyebrow">Career, mapped as a candidate lifecycle</div>
     <h2 id="j-h">Lifecycle journey</h2>
-    <p class="hint"><svg class="hi-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l13 7.2-5.6 1.6L11 18z" fill="currentColor"/></svg><svg class="hi-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tap a stage or segment to filter roles</span></p>
+    <p class="hint"><svg class="hi-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l13 7.2-5.6 1.6L11 18z" fill="currentColor"/></svg><svg class="hi-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Filter by stage or segment, or highlight an area</span></p>
     <div class="filters" role="group" aria-label="Filter by segment">
       <span class="eyebrow seglbl" style="margin-right:4px">Segment</span>
       <button class="chip" data-seg="all" aria-pressed="true">All</button>
       <button class="chip" data-seg="trad" aria-pressed="false">Casino</button>
       <button class="chip" data-seg="sweeps" aria-pressed="false">Sweepstakes</button>
       <button class="chip" data-seg="crypto" aria-pressed="false">Crypto<span class="nf"> / Web3</span></button>
+    </div>
+    <div class="filters hlrow" role="group" aria-label="Highlight an area">
+      <span class="eyebrow seglbl" style="margin-right:4px">Highlight</span>
+      <button class="chip" data-hl="all" aria-pressed="true">All</button>
+      <button class="chip" data-hl="crm" aria-pressed="false"><i class="dot-a a-crm"></i>CRM</button>
+      <button class="chip" data-hl="ops" aria-pressed="false"><i class="dot-a a-ops"></i>Ops</button>
+      <button class="chip" data-hl="prod" aria-pressed="false"><i class="dot-a a-prod"></i>Product</button>
+      <button class="chip" data-hl="team" aria-pressed="false"><i class="dot-a a-team"></i>Team</button>
     </div>
     <div class="track" role="tablist" id="track"></div>
     <div class="stageinfo"><h3 id="stName" style="font-size:20px"></h3><p id="stDesc"></p></div>
@@ -681,19 +708,13 @@ footer{text-align:center;font-size:12px;color:var(--muted)}
   <section class="panel" id="teams" aria-labelledby="tm-h">
     <div class="eyebrow">People leadership</div>
     <h2 id="tm-h">Team building</h2>
-    <p class="hint"><svg class="hi-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l13 7.2-5.6 1.6L11 18z" fill="currentColor"/></svg><svg class="hi-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Filter by CRM or Operations</span></p>
     <p class="muted">Recruited, trained and developed high-performing CRM and operations teams, often from a standing start.</p>
     <div class="rptiles" style="margin-bottom:14px">
       <div class="rt"><span class="eyebrow">Hub grown</span><b>1→100</b><small>CRM operations, India</small></div>
       <div class="rt"><span class="eyebrow">Largest team</span><b>35</b><small>CRM &amp; operations, Entain</small></div>
       <div class="rt"><span class="eyebrow">First-ever teams</span><b>4</b><small>CRM, Ops, Lobby, BI · GVC</small></div>
     </div>
-    <div class="filters" role="group" aria-label="Filter teams">
-      <button class="chip" data-tm="all" aria-pressed="true">All</button>
-      <button class="chip" data-tm="crm" aria-pressed="false">CRM</button>
-      <button class="chip" data-tm="ops" aria-pressed="false">Operations</button>
-    </div>
-    <div class="tmlist" id="tmlist"></div>
+    <button class="teamjump" id="teamjump">See every team story in the Lifecycle journey ›</button>
   </section>
 
   <section class="panel" id="stack" aria-labelledby="s-h">
@@ -797,17 +818,17 @@ const stages=[
 ];
 const order=["bm","dt","mw","cas","ec","eo","gvc","bw","pmc","pmo","ps"];
 const roles={
- ps:{t:"Customer Service Team Lead",co:"PartyGaming · India",w:"Aug 2003 – May 2008",seg:["poker"],b:["Led a 35-person, four-shift team supporting poker players."],k:[]},
- pmo:{t:"Marketing Operations Specialist",co:"PartyGaming · Gibraltar",w:"Jun 2008 – Apr 2011",seg:["poker","trad"],b:["Managed segmentation, campaign build and execution for poker, bingo and casino in Unica and StrongMail."],k:[]},
- pmc:{t:"Central Marketing Coordinator",co:"PartyGaming · Gibraltar",w:"Apr 2011 – Oct 2012",seg:["poker","trad"],b:["Coordinated poker, casino and bingo campaigns across countries and regions."],k:[]},
- bw:{t:"Casino CRM Associate",co:"bwin.party digital entertainment · Gibraltar",w:"Nov 2012 – Sep 2014",seg:["trad"],b:["Ran multi-channel casino CRM across the full lifecycle, including bwin Casino during its Real Madrid sponsorship."],k:[]},
- gvc:{t:"Casino Team Leader",co:"GVC Group · Gibraltar",w:"Oct 2014 – Dec 2015",seg:["trad"],b:["Built the first CRM, Operations, Lobby Management and BI teams.","Introduced processes that restored year-on-year growth."],k:[]},
- eo:{t:"Operations Manager",co:"Entain Group · Four casino brands · Gibraltar",w:"Jan 2016 – Nov 2018",seg:["trad"],b:["Built the CRM operations hub in India; the model was adopted group-wide.","Introduced Spin the Wheel in 2016, the start of gamification at scale."],k:["1→100 team","−50% ops cost"]},
- ec:{lv:"Took voluntary redundancy",t:"CRM & Operations Manager",co:"Entain Group · Four brands, six regulated regions · Gibraltar",w:"Dec 2018 – Jan 2022",seg:["trad"],b:["Led a 35-person team; built segmentation, propensity and recommendation models with Data Science.","Integrated Optimove; ran Free-to-Play, Pick a Box and competitive weighted wagering.","Set up CRM and operations for BetMGM in New Jersey; launched brands in the UK, Spain, Italy, Greece, Belgium and Sweden.","Trialled Pragmatic Play's Drops & Wins and scaled it across the group."],k:["↑ ARPU","↓ Cost"]},
- cas:{lv:"Resigned to gain experience in sweepstakes and crypto",t:"Head of CRM",co:"Markor Technology (Casimba) · 21 brands · B2B & B2C · Gibraltar",w:"Jan 2022 – Jul 2024",seg:["trad"],b:["Ran CRM across conversion, retention and reactivation, with Finland as the main market.","Managed the casino roadmap and lobby with game providers; new games live on release day."],k:["+20% deposits & turnover MoM"]},
- mw:{lv:"Resigned, as the role differed from the one agreed",t:"Head of CRM",co:"MetaWin · WOW Vegas, US sweepstakes casino · Gibraltar",w:"Aug 2024 – Dec 2024",seg:["sweeps"],b:["Led CRM and social media strategy for US sweepstakes players.","Integrated Smartico as the CRM platform.","Customised purchase packs by player value, lifting purchase value and rebuys.","Reduced and optimised bonus spend.","Introduced new social media promotions to lift engagement.","Micro-segmented the player base and personalised content and targeting.","Defined new reporting and KPI measurements for the business."],k:["+19% avg purchase","+16% NGR"]},
- dt:{lv:"Company closed and entered liquidation",t:"Head of CRM & Operations",co:"Dream Team Gaming · Five casino brands · Remote",w:"Mar 2025 – Mar 2026",seg:["trad"],b:["Recruited and led the CRM team; implemented Xtremepush from the ground up.","Supported the migration of new brands from white-label to PAM-based platforms."],k:[]},
- bm:{lv:"Redundancy due to investor funding",t:"Head of CRM & Operations",co:"Betmode.io · Web3 crypto casino · Remote",w:"Mar 2026 – Oct 2026",seg:["crypto"],b:["Helped launch a new crypto brand, building all CRM from scratch with AI: Smartico, welcome offer, tournaments, VIP levels and 150+ missions, journeys and automations.","Built the loyalty programme and store.","Worked closely with the Platform and Risk teams to manage promotional risk; reworked the wagering contribution table.","Worked with Support to reduce customer friction and with UX and Product to improve the product and mobile experience.","Added new revenue-driving features to the back office.","Defined KPI reports to track affiliate traffic and player value."],k:["3× reactivation","+8% retention"]}
+ ps:{t:"Customer Service Team Lead",co:"PartyGaming · India",w:"Aug 2003 – May 2008",seg:["poker"],b:[["team","Led a 35-person, four-shift team supporting poker players."]],k:[]},
+ pmo:{t:"Marketing Operations Specialist",co:"PartyGaming · Gibraltar",w:"Jun 2008 – Apr 2011",seg:["poker","trad"],b:[["crm","Managed segmentation, campaign build and execution for poker, bingo and casino in Unica and StrongMail."]],k:[]},
+ pmc:{t:"Central Marketing Coordinator",co:"PartyGaming · Gibraltar",w:"Apr 2011 – Oct 2012",seg:["poker","trad"],b:[["crm","Coordinated poker, casino and bingo campaigns across countries and regions."]],k:[]},
+ bw:{t:"Casino CRM Associate",co:"bwin.party digital entertainment · Gibraltar",w:"Nov 2012 – Sep 2014",seg:["trad"],b:[["crm","Ran multi-channel casino CRM across the full lifecycle, including bwin Casino during its Real Madrid sponsorship."]],k:[]},
+ gvc:{t:"Casino Team Leader",co:"GVC Group · Gibraltar",w:"Oct 2014 – Dec 2015",seg:["trad"],b:[["team","Built the first CRM, Operations, Lobby Management and BI teams."],["ops","Introduced processes that restored year-on-year growth."]],k:[]},
+ eo:{t:"Operations Manager",co:"Entain Group · Four casino brands · Gibraltar",w:"Jan 2016 – Nov 2018",seg:["trad"],b:[["team","Grew the CRM operations hub in India from 1 to 100 people; adopted group-wide, it cut operational costs by 50%."],["ops","Ran promotion delivery, product testing and marketing QA."],["crm","Introduced Spin the Wheel in 2016, the start of gamification at scale."]],k:["1→100 team","−50% ops cost"]},
+ ec:{lv:"Took voluntary redundancy",t:"CRM & Operations Manager",co:"Entain Group · Four brands, six regulated regions · Gibraltar",w:"Dec 2018 – Jan 2022",seg:["trad"],b:[["team","Led a 35-person CRM and operations team across four brands."],["crm","Built segmentation, propensity and recommendation models with Data Science."],["crm","Integrated Optimove; ran Free-to-Play, Pick a Box and competitive weighted wagering."],["ops","Set up CRM and operations for BetMGM in New Jersey; launched brands in the UK, Spain, Italy, Greece, Belgium and Sweden."],["prod","Managed the casino roadmap and lobby for four brands."],["prod","Trialled Pragmatic Play's Drops & Wins and scaled it across the group."]],k:["↑ ARPU","↓ Cost"]},
+ cas:{lv:"Resigned to gain experience in sweepstakes and crypto",t:"Head of CRM",co:"Markor Technology (Casimba) · 21 brands · B2B & B2C · Gibraltar",w:"Jan 2022 – Jul 2024",seg:["trad"],b:[["crm","Ran CRM across conversion, retention and reactivation, with Finland as the main market."],["prod","Managed the casino roadmap and lobby with game providers; new games live on release day."],["team","Built and trained a high-performing CRM and operations team."],["ops","Worked with Fraud, Compliance, BI and Payments on fraud patterns, reporting and cashier UX."]],k:["+20% deposits & turnover MoM"]},
+ mw:{lv:"Resigned, as the role differed from the one agreed",t:"Head of CRM",co:"MetaWin · WOW Vegas, US sweepstakes casino · Gibraltar",w:"Aug 2024 – Dec 2024",seg:["sweeps"],b:[["crm","Led CRM and social media strategy for US sweepstakes players."],["prod","Customised purchase packs by player value, lifting purchase value and rebuys."],["ops","Integrated Smartico as the CRM platform."],["crm","Reduced and optimised bonus spend."],["crm","Introduced new social media promotions to lift engagement."],["crm","Micro-segmented the player base and personalised content and targeting."],["ops","Defined new reporting and KPI measurements for the business."]],k:["+19% avg purchase","+16% NGR"]},
+ dt:{lv:"Company closed and entered liquidation",t:"Head of CRM & Operations",co:"Dream Team Gaming · Five casino brands · Remote",w:"Mar 2025 – Mar 2026",seg:["trad"],b:[["team","Recruited and trained the CRM team; set goals, processes and performance standards across five brands."],["ops","Implemented Xtremepush from the ground up, with campaign processes and workflows."],["prod","Supported the migration of new brands from white-label to PAM-based platforms."]],k:[]},
+ bm:{lv:"Redundancy due to investor funding",t:"Head of CRM & Operations",co:"Betmode.io · Web3 crypto casino · Remote",w:"Mar 2026 – Oct 2026",seg:["crypto"],b:[["crm","Helped launch a new crypto brand, building all CRM from scratch with AI: Smartico, welcome offer, tournaments, VIP levels and 150+ missions, journeys and automations."],["crm","Built the loyalty programme and store."],["ops","Worked closely with the Platform and Risk teams to manage promotional risk; reworked the wagering contribution table."],["prod","Worked with Support to reduce customer friction and with UX and Product to improve the product and mobile experience."],["prod","Added new revenue-driving features to the back office."],["ops","Defined KPI reports to track affiliate traffic and player value."]],k:["3× reactivation","+8% retention"]}
 };
 const camps={
  chat:{push:"Hi Benoy, we're building out our CRM team. Fancy a quick intro chat this week?",reply:"Thanks for reaching out! Happy to chat. Send me a couple of times that suit you.",win:"Intro call booked"},
@@ -819,15 +840,21 @@ const $=s=>document.querySelector(s);
 const track=$("#track");
 stages.forEach((s,i)=>{const b=document.createElement("button");b.className="stage";b.setAttribute("role","tab");b.innerHTML=`<span class="dot">${s.k}</span><span class="nm"><span class="nf">${s.nm}</span><span class="ns">${s.sn}</span></span><span class="yr">${s.yr}</span>`;b.onclick=()=>{stage=stage===i?-1:i;render()};track.appendChild(b)});
 const stageOf=id=>stages.find(st=>st.roles.includes(id));
+const TL={crm:"CRM",ops:"Ops",prod:"Product",team:"Team"};let hl="all";
+const bli=x=>`<li class="${hl!=="all"&&x[0]!==hl?"fade":""}"><span class="atag a-${x[0]}">${TL[x[0]]}</span><span>${x[1]}</span></li>`;
 function render(){
  [...track.children].forEach((b,i)=>{b.setAttribute("aria-selected",i===stage);const has=seg==="all"||stages[i].roles.some(r=>roles[r].seg.includes(seg));b.classList.toggle("dim",!has)});
  if(stage<0){$("#stName").textContent="All roles · Newest first";$("#stDesc").textContent="Tap a lifecycle stage to focus on it, or tap it again to see every role.";}
  else{const s=stages[stage];$("#stName").textContent=`${s.nm} · ${s.yr}`;$("#stDesc").textContent=s.desc;}
  const ids=order.filter(id=>stage<0||stages[stage].roles.includes(id)).filter(id=>seg==="all"||roles[id].seg.includes(seg));
- $("#roles").innerHTML=ids.map(id=>{const r=roles[id];return `<article class="rolecard"><div class="rolehead"><h3>${r.t}</h3><span class="when">${r.w}</span></div><div class="co">${r.co}${stage<0?` · <span class="stg">${stageOf(id).nm}</span>`:""}</div>${r.lv?`<div class="leave">Reason for leaving: ${r.lv}</div>`:""}<ul>${r.b.slice(0,1).map(x=>`<li>${x}</li>`).join("")}</ul>${r.b.length>1?`<ul class="moreul" hidden>${r.b.slice(1).map(x=>`<li>${x}</li>`).join("")}</ul><button class="morebtn" aria-expanded="false">Show ${r.b.length-1} more</button>`:""}${r.k.length?`<div class="kpis">${r.k.map(x=>`<span class="tag up">${x}</span>`).join("")}</div>`:""}</article>`}).join("")||'<p class="muted">No roles in this stage for that segment.</p>';
+ const all=hl!=="all";
+ $("#roles").innerHTML=ids.map(id=>{const r=roles[id],first=all?r.b:r.b.slice(0,1),rest=all?[]:r.b.slice(1),match=!all||r.b.some(x=>x[0]===hl);
+  return `<article class="rolecard${match?"":" dim"}"><div class="rolehead"><h3>${r.t}</h3><span class="when">${r.w}</span></div><div class="co">${r.co}${stage<0?` · <span class="stg">${stageOf(id).nm}</span>`:""}</div>${r.lv?`<div class="leave">Reason for leaving: ${r.lv}</div>`:""}<ul class="tagged">${first.map(bli).join("")}</ul>${rest.length?`<ul class="tagged moreul" hidden>${rest.map(bli).join("")}</ul><button class="morebtn" aria-expanded="false">Show ${rest.length} more</button>`:""}${r.k.length?`<div class="kpis">${r.k.map(x=>`<span class="tag up">${x}</span>`).join("")}</div>`:""}</article>`}).join("")||'<p class="muted">No roles in this stage for that segment.</p>';
 }
 document.querySelectorAll("[data-seg]").forEach(c=>c.onclick=()=>{seg=c.dataset.seg;document.querySelectorAll("[data-seg]").forEach(x=>x.setAttribute("aria-pressed",x===c));
  if(seg!=="all"&&stage>=0&&!stages[stage].roles.some(r=>roles[r].seg.includes(seg)))stage=-1;render()});
+function setHl(v){hl=v;document.querySelectorAll("[data-hl]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.hl===v));render()}
+document.querySelectorAll("[data-hl]").forEach(c=>c.onclick=()=>setHl(c.dataset.hl));
 render();
 
 
@@ -882,21 +909,8 @@ document.querySelectorAll("[data-rs]").forEach(c=>c.onclick=()=>{rseg=c.dataset.
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x===b));const t=b.dataset.view==="table";$("#tblwrap").hidden=!t;$("#cardsview").hidden=t});
 readout(rsel);drawCards();
 
-// teams
-const teamsD=[
- {w:"2026",co:"Betmode",r:"Head of CRM &amp; Operations",lv:"Redundancy due to investor funding",t:["crm","ops"],b:"Built the CRM function from scratch",p:"A one-person team covering CRM, operations and the casino product, with Claude as an AI co-worker."},
- {w:"2025 – 2026",co:"Dream Team Gaming",r:"Head of CRM &amp; Operations",lv:"Company closed and entered liquidation",t:["crm"],b:"Recruited and trained the CRM team",p:"Set goals, processes and performance standards across five brands."},
- {w:"2024",co:"MetaWin · WOW Vegas",r:"Head of CRM",lv:"Resigned, as the role differed from the one agreed",t:["crm"],b:"Managed the CRM team",p:"Led CRM and social media activity for a US sweepstakes casino."},
- {w:"2022 – 2024",co:"Casimba",r:"Head of CRM",lv:"Resigned to gain experience in sweepstakes and crypto",t:["crm","ops"],b:"Built and trained a high-performing CRM and operations team",p:"Embedded best-practice processes and performance reporting across 21 brands."},
- {w:"2018 – 2022",co:"Entain",r:"CRM &amp; Operations Manager",lv:"Took voluntary redundancy",t:["crm","ops"],b:"Led a 35-person CRM and operations team",p:"Four casino brands across six regulated regions."},
- {w:"2016 – 2018",co:"Entain",r:"Operations Manager",lv:"",t:["ops"],b:"Grew the CRM operations hub from 1 to 100 people",p:"Spread across multiple locations; adopted group-wide, it cut operational costs by 50%."},
- {w:"2014 – 2015",co:"GVC Group",r:"Casino Team Leader",lv:"",t:["crm","ops"],b:"Recruited the first CRM, Operations, Lobby and BI teams",p:"Set up KPI reporting and performance management from scratch."},
- {w:"2003 – 2008",co:"PartyGaming",r:"Customer Service Team Lead",lv:"",t:["ops"],b:"Led a 35-person customer service team",p:"Four shifts supporting poker players."}
-];
-let tmf="all";
-function drawTeams(){$("#tmlist").innerHTML=teamsD.filter(x=>tmf==="all"||x.t.includes(tmf)).map(x=>`<div class="tm"><div><div class="when">${x.w}</div><div class="co">${x.co}</div><div class="tm-role">${x.r}</div></div><div><b>${x.b}</b><p>${x.p}</p>${x.lv?`<div class="leave">Reason for leaving: ${x.lv}</div>`:""}<div class="tags">${x.t.map(t=>`<span class="tag${t==="ops"?" gold":""}">${t==="crm"?"CRM":"Operations"}</span>`).join("")}</div></div></div>`).join("")}
-document.querySelectorAll("[data-tm]").forEach(c=>c.onclick=()=>{tmf=c.dataset.tm;document.querySelectorAll("[data-tm]").forEach(x=>x.setAttribute("aria-pressed",x===c));drawTeams()});
-drawTeams();
+// team stories link
+$("#teamjump").onclick=()=>{stage=-1;seg="all";document.querySelectorAll("[data-seg]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.seg==="all"));setHl("team");$("#journey").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"})};
 
 // integration map
 (function(){
@@ -930,7 +944,7 @@ drawTeams();
 // ---- clickability cues: nudges + explored tracking ----
 (function(){
  const SECS=["ltv","skills","journey","report","teams","stack","push"],seen=new Set();
- [["ltv",".drv"],["skills",'.sktab[data-sk="product"]'],["journey",".stage:last-child"],["report",".sc:not(.on)"],["teams",'[data-tm="crm"]'],["stack",'.icol .inode'],["push","#sendbtn"]]
+ [["ltv",".drv"],["skills",'.sktab[data-sk="product"]'],["journey",".stage:last-child"],["report",".sc:not(.on)"],["teams","#teamjump"],["stack",'.icol .inode'],["push","#sendbtn"]]
   .forEach(([id,sel])=>{const el=document.querySelector("#"+id+" "+sel);if(el)el.classList.add("nudge")});
  function mark(id){
   if(!SECS.includes(id)||seen.has(id))return;seen.add(id);
