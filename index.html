@@ -306,7 +306,6 @@ footer{text-align:center;font-size:12px;color:var(--muted)}
 .int i.lg{width:24px;height:24px;border-radius:7px;background:var(--c);color:#fff;display:inline-grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:10.5px;font-style:normal;letter-spacing:-.02em}
 @media (max-width:760px){.rpbody{grid-template-columns:1fr}}
 @media (max-width:600px){
-  .jump{display:none}
   .rptiles{gap:6px}.rt{padding:10px}.rt b{font-size:22px}.rt small{font-size:11px}.rt .eyebrow{font-size:9px;letter-spacing:.05em}
   #chart{height:250px}
   .tm{grid-template-columns:1fr;gap:4px}
@@ -402,6 +401,50 @@ footer{text-align:center;font-size:12px;color:var(--muted)}
 .leave{font-size:12.5px;color:var(--muted);font-style:italic}
 .sc-co small.sc-role{font-family:var(--f-body);font-size:12px;color:var(--teal);font-weight:600;margin-top:2px}
 .ro-role{font-size:12.5px;color:var(--teal);font-weight:600;margin-top:2px}
+
+/* ---- clickability cues ---- */
+.hint{display:inline-flex;align-items:center;gap:7px;margin:-6px 0 14px;padding:5px 12px 5px 9px;border-radius:99px;background:var(--gold-soft);color:var(--ink);font-size:12.5px;font-weight:600;width:max-content;max-width:100%}
+.hint svg{width:15px;height:15px;flex:none}
+.hint .hi-p{color:var(--gold)}.hint .hi-c{display:none;color:var(--up)}
+.hint.done{background:var(--up-soft)}.hint.done .hi-p{display:none}.hint.done .hi-c{display:block}
+@keyframes nudge{0%{box-shadow:0 0 0 0 rgba(217,154,27,.6)}70%{box-shadow:0 0 0 11px rgba(217,154,27,0)}100%{box-shadow:0 0 0 0 rgba(217,154,27,0)}}
+.nudge{animation:nudge 1.8s ease-out infinite}
+.stage.nudge{animation:none}.stage.nudge .dot{animation:nudge 1.8s ease-out infinite}
+.sktab.nudge{border-radius:8px 8px 0 0}
+.drv,.inode{position:relative}
+.drv{padding-right:34px}
+.drv::after{content:"+";position:absolute;top:9px;right:9px;width:20px;height:20px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:14px;line-height:1}
+.drv[aria-pressed="true"]::after{content:"✓";background:var(--teal);color:var(--surface);font-size:11px}
+.icol .inode{padding-right:28px}
+.icol .inode::after{content:"›";position:absolute;right:10px;top:50%;transform:translateY(-52%);font-size:18px;font-weight:700;color:var(--teal);opacity:.7}
+.icol .inode.on::after{color:var(--gold);opacity:1}
+.sc-cta{font-size:12px;font-weight:600;color:var(--teal)}
+.sc.on .sc-cta{color:var(--up)}
+.morebtn{border:1px solid var(--line)!important;background:var(--surface)!important;border-radius:99px;padding:4px 12px!important;text-decoration:none!important}
+.morebtn::after{content:" ▾"}.morebtn[aria-expanded="true"]::after{content:" ▴"}
+.lt,.stage,.chip,.sktab{cursor:pointer}
+/* explore strip */
+.jump{display:grid;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.jhead{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.jprog{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.jprog b{font-weight:600;font-variant-numeric:tabular-nums}
+.jbar{width:90px;height:6px;border-radius:3px;background:var(--line);overflow:hidden;display:block}
+.jbar i{display:block;height:100%;width:0;background:var(--up);transition:width .4s}
+.jlist{display:flex;flex-wrap:wrap;gap:6px}
+.jump .jlist button{border:1px solid var(--teal);background:var(--surface);color:var(--teal);border-radius:99px;padding:6px 12px;font-size:12.5px;font-weight:600}
+.jump .jlist button::after{content:" ›"}
+.jump .jlist button:hover{background:var(--teal);color:var(--surface)}
+.jump .jlist button.ex{background:var(--up-soft);border-color:transparent;color:var(--up)}
+.jump .jlist button.ex::before{content:"✓ "}.jump .jlist button.ex::after{content:""}
+.dlink.ex::after{content:"✓";margin-left:auto;color:var(--up);font-weight:700}
+@media (max-width:600px){
+  .jlist{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
+  .jlist::-webkit-scrollbar{display:none}
+  .jump .jlist button{flex:none}
+  .jbar{width:60px}
+  .sendcopy>.hint{order:0;margin:0}
+}
+@media (prefers-reduced-motion:reduce){.nudge,.stage.nudge .dot{animation:none!important;outline:2px dashed var(--gold);outline-offset:3px}}
 [hidden]{display:none!important}
 .mbar,.drawer,.scrim{display:none}
 @media (max-width:600px){
@@ -410,9 +453,10 @@ footer{text-align:center;font-size:12px;color:var(--muted)}
   .mbar-in{display:flex;align-items:center;justify-content:space-between;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px}
   .mbrand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:17px}
   .mmono{width:30px;height:30px;border-radius:8px;background:var(--gold);color:var(--ink);display:inline-grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:13px}
-  .burger{background:none;border:0;width:40px;height:40px;display:grid;align-content:center;gap:5px;padding:9px;border-radius:10px}
-  .burger span{display:block;height:2px;border-radius:2px;background:var(--bg)}
-  .burger span:nth-child(2){width:70%;justify-self:end}
+  .burger{background:none;border:1px solid rgba(255,255,255,.28);height:38px;display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:10px;color:var(--bg);font-size:13px}
+  .burger .bl{display:grid;gap:4px;width:18px}
+  .burger .bl span{display:block;height:2px;border-radius:2px;background:var(--bg)}
+  .burger .bl span:nth-child(2){width:70%;justify-self:end}
   .scrim{display:block;position:fixed;inset:0;background:rgba(8,20,28,.55);z-index:29;opacity:0;transition:opacity .25s;pointer-events:none}
   .scrim.on{opacity:1;pointer-events:auto}
   .drawer{display:flex;flex-direction:column;gap:4px;position:fixed;top:0;right:0;bottom:0;width:min(300px,84vw);z-index:30;background:var(--surface);border-left:1px solid var(--line);padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) 16px;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
@@ -443,7 +487,7 @@ footer{text-align:center;font-size:12px;color:var(--muted)}
 <header class="mbar" id="mbar">
   <div class="mbar-in">
     <span class="mbrand"><span class="mmono" aria-hidden="true">BC</span>Benoy Cyril</span>
-    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><span class="bl"><span></span><span></span><span></span></span><b>Menu</b></button>
   </div>
 </header>
 <div class="scrim" id="scrim" hidden></div>
@@ -486,12 +530,16 @@ footer{text-align:center;font-size:12px;color:var(--muted)}
       </div>
     </div>
     <p class="summary">CRM and customer value leader with broad online gaming experience across casino, sweepstakes, crypto/Web3, sports and poker, in B2B and B2C, and in both regulated and non-regulated markets. Builds CRM functions that grow player value from conversion through retention, reactivation and VIP.</p>
-    <nav class="jump" aria-label="Jump to a section"><span class="eyebrow">Jump to</span><button data-jump="ltv">Predicted LTV</button><button data-jump="skills">Core skills</button><button data-jump="journey">Lifecycle journey</button><button data-jump="report">Performance report</button><button data-jump="teams">Team building</button><button data-jump="stack">Integrations</button><button data-jump="push">Send Benoy a push</button></nav>
+    <nav class="jump" aria-label="Explore sections">
+      <div class="jhead"><span class="eyebrow">Explore the profile · Tap any section</span><span class="jprog"><span class="jbar"><i id="jfill"></i></span><b id="jcount">0 / 7 explored</b></span></div>
+      <div class="jlist"><button data-jump="ltv">Predicted LTV</button><button data-jump="skills">Core skills</button><button data-jump="journey">Lifecycle journey</button><button data-jump="report">Performance report</button><button data-jump="teams">Team building</button><button data-jump="stack">Integrations</button><button data-jump="push">Send Benoy a push</button></div>
+    </nav>
   </section>
 
   <section class="panel" id="ltv" aria-labelledby="ltv-h">
     <div class="eyebrow">Customer value</div>
     <h2 id="ltv-h">Predicted candidate LTV</h2>
+    <p class="hint"><svg class="hi-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l13 7.2-5.6 1.6L11 18z" fill="currentColor"/></svg><svg class="hi-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tap a driver to see the detail</span></p>
     <div class="ltv">
       <div class="gauge">
         <svg viewBox="0 0 240 140" role="img" aria-label="LTV gauge reading very high">
@@ -521,6 +569,7 @@ footer{text-align:center;font-size:12px;color:var(--muted)}
   <section class="panel" id="skills" aria-labelledby="sk-h">
     <div class="eyebrow">What I bring</div>
     <h2 id="sk-h">Core skills</h2>
+    <p class="hint"><svg class="hi-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l13 7.2-5.6 1.6L11 18z" fill="currentColor"/></svg><svg class="hi-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tap a tab to switch skill area</span></p>
     <div class="sktabs" role="tablist" aria-label="Skill areas">
       <button class="sktab" role="tab" data-sk="crm" aria-selected="true">CRM &amp; CVM</button>
       <button class="sktab" role="tab" data-sk="product" aria-selected="false">Product</button>
@@ -586,6 +635,7 @@ footer{text-align:center;font-size:12px;color:var(--muted)}
   <section class="panel" id="journey" aria-labelledby="j-h">
     <div class="eyebrow">Career, mapped as a candidate lifecycle</div>
     <h2 id="j-h">Lifecycle journey</h2>
+    <p class="hint"><svg class="hi-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l13 7.2-5.6 1.6L11 18z" fill="currentColor"/></svg><svg class="hi-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tap a stage or segment to filter roles</span></p>
     <div class="filters" role="group" aria-label="Filter by segment">
       <span class="eyebrow seglbl" style="margin-right:4px">Segment</span>
       <button class="chip" data-seg="all" aria-pressed="true">All</button>
@@ -603,6 +653,7 @@ footer{text-align:center;font-size:12px;color:var(--muted)}
       <div>
         <div class="eyebrow">Reporting · How I read the numbers</div>
         <h2 id="rp-h">Performance report</h2>
+    <p class="hint"><svg class="hi-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l13 7.2-5.6 1.6L11 18z" fill="currentColor"/></svg><svg class="hi-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tap a scorecard for the read-out</span></p>
         <p class="muted">Each scorecard compares one KPI with its own baseline. The results come from different companies, so each is read on its own. Tap a card for the read-out.</p>
       </div>
       <div class="seg2" role="group" aria-label="View">
@@ -630,6 +681,7 @@ footer{text-align:center;font-size:12px;color:var(--muted)}
   <section class="panel" id="teams" aria-labelledby="tm-h">
     <div class="eyebrow">People leadership</div>
     <h2 id="tm-h">Team building</h2>
+    <p class="hint"><svg class="hi-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l13 7.2-5.6 1.6L11 18z" fill="currentColor"/></svg><svg class="hi-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Filter by CRM or Operations</span></p>
     <p class="muted">Recruited, trained and developed high-performing CRM and operations teams, often from a standing start.</p>
     <div class="rptiles" style="margin-bottom:14px">
       <div class="rt"><span class="eyebrow">Hub grown</span><b>1→100</b><small>CRM operations, India</small></div>
@@ -647,6 +699,7 @@ footer{text-align:center;font-size:12px;color:var(--muted)}
   <section class="panel" id="stack" aria-labelledby="s-h">
     <div class="eyebrow">Connected integrations</div>
     <h2 id="s-h">Platform, CRM &amp; channels</h2>
+    <p class="hint"><svg class="hi-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l13 7.2-5.6 1.6L11 18z" fill="currentColor"/></svg><svg class="hi-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tap a block to trace its connection</span></p>
     <div class="eyebrow" style="margin:2px 0 10px">Integration map · Tap any block</div>
     <div class="imap" id="imap">
       <svg class="iwires" id="iwires" aria-hidden="true"></svg>
@@ -701,6 +754,7 @@ footer{text-align:center;font-size:12px;color:var(--muted)}
       <div class="sendcopy">
         <div class="eyebrow">Outbound campaign · Audience of one</div>
         <h2 id="c-h">Send Benoy a push</h2>
+    <p class="hint"><svg class="hi-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l13 7.2-5.6 1.6L11 18z" fill="currentColor"/></svg><svg class="hi-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pick a campaign, then press Send</span></p>
         <p class="muted">Pick a campaign, press send, and watch it move through the funnel. This is a preview: nothing leaves the page. To reach Benoy for real, use the details below.</p>
         <div class="goals" role="group" aria-label="Choose a campaign">
           <button class="chip" data-goal="chat" aria-pressed="true">Intro chat</button>
@@ -819,7 +873,7 @@ function spark(r){const W=220,H=104,l=16,rr=16,t=22,bt=22,ih=H-t-bt,mx=Math.max(
 function drawCards(){
  const list=rpts.map((r,i)=>[r,i]).filter(([r])=>rseg==="all"||r.seg===rseg);
  $("#scards").innerHTML=list.map(([r,i])=>{const mx=Math.max(r.base,r.after)*1.08,hb=r.base/mx*100,ha=r.after/mx*100;
-  return `<button class="sc${i===rsel?" on":""}" data-i="${i}" aria-pressed="${i===rsel}"><span class="sc-top"><span class="sc-co">${r.co}<small>${r.when}</small><small class="sc-role">${r.role}</small></span><span class="sc-chg${r.better==="down"?" dn":""}">${r.chg}</span></span><span class="sc-kpi">${r.kpi}</span>${spark(r)}${r.better==="down"?'<span class="sc-note">Lower is better</span>':''}</button>`}).join("");
+  return `<button class="sc${i===rsel?" on":""}" data-i="${i}" aria-pressed="${i===rsel}"><span class="sc-top"><span class="sc-co">${r.co}<small>${r.when}</small><small class="sc-role">${r.role}</small></span><span class="sc-chg${r.better==="down"?" dn":""}">${r.chg}</span></span><span class="sc-kpi">${r.kpi}</span>${spark(r)}${r.better==="down"?'<span class="sc-note">Lower is better</span>':''}<span class="sc-cta">${i===rsel?"✓ Read-out shown":"Tap for read-out ›"}</span></button>`}).join("");
  $("#scards").querySelectorAll(".sc").forEach(b=>b.onclick=()=>{rsel=+b.dataset.i;readout(rsel);drawCards();if(innerWidth<760)$("#readout").scrollIntoView({behavior:"smooth",block:"nearest"})});
  $("#rtbody").innerHTML=list.map(([r])=>`<tr><td>${r.co}</td><td>${r.when}</td><td>${r.kpi}</td><td class="num">${r.base}</td><td class="num">${r.after}</td><td class="num ${r.better==="down"?"dn":"up"}">${r.chg}</td></tr>`).join("");
 }
@@ -871,6 +925,21 @@ drawTeams();
  wires();let t;addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(wires,100)});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(wires);
  setTimeout(wires,600);
+})();
+
+// ---- clickability cues: nudges + explored tracking ----
+(function(){
+ const SECS=["ltv","skills","journey","report","teams","stack","push"],seen=new Set();
+ [["ltv",".drv"],["skills",'.sktab[data-sk="product"]'],["journey",".stage:last-child"],["report",".sc:not(.on)"],["teams",'[data-tm="crm"]'],["stack",'.icol .inode'],["push","#sendbtn"]]
+  .forEach(([id,sel])=>{const el=document.querySelector("#"+id+" "+sel);if(el)el.classList.add("nudge")});
+ function mark(id){
+  if(!SECS.includes(id)||seen.has(id))return;seen.add(id);
+  document.querySelectorAll('[data-jump="'+id+'"],.dlink[data-go="'+id+'"]').forEach(b=>b.classList.add("ex"));
+  const sec=document.getElementById(id);sec.querySelectorAll(".nudge").forEach(n=>n.classList.remove("nudge"));
+  const h=sec.querySelector(".hint");if(h)h.classList.add("done");
+  const n=seen.size;$("#jcount").textContent=n===SECS.length?"All 7 explored":n+" / 7 explored";$("#jfill").style.width=(n/SECS.length*100)+"%";
+ }
+ document.addEventListener("click",e=>{const sec=e.target.closest("section.panel[id]");if(sec&&e.target.closest("button,.hit"))mark(sec.id)},true);
 })();
 (function(){const d=$("#drawer"),sc=$("#scrim"),bg=$("#burger");
  function openD(){sc.hidden=false;requestAnimationFrame(()=>sc.classList.add("on"));d.classList.add("open");d.setAttribute("aria-hidden","false");bg.setAttribute("aria-expanded","true");setTimeout(()=>$("#dclose").focus(),50)}
